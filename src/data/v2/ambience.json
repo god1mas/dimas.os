@@ -43,14 +43,6 @@
     "monitor": [
       "assets/effects/monitor-glow.png"
     ],
-    "steam": [
-      "assets/effects/steam-01.png",
-      "assets/effects/steam-02.png",
-      "assets/effects/steam-03.png"
-    ],
-    "sunbeams": [
-      "assets/effects/sunbeams.png"
-    ],
     "stars": [
       "assets/effects/night-stars.png"
     ]

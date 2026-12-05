@@ -51,3 +51,9 @@ Mode Rekruter dari boot/desktop/menu dan URL ?mode=recruiter; delapan proyek ter
 ## X09 — PASS
 Typecheck/build/npm test PASS. qa-browser X09 meliputi empat viewport: 1440×900, 1366×768, 390×844, 360×800. qa-regression PASS pada keempat viewport: hover proporsional, kontak/perjalanan, kategori dan detail proyek, placeholder, semua hotspot developer, dialog/focus trap, terminal/routing, keyboard/touch dan penutupan game. Kasus storage ditolak/rusak, konfirmasi reset dan pelestarian v1 PASS; 92 aset HTTP 200. Audio nyata OGG gagal→MP3, loop/seek/previous/pause PASS melalui --audio-only setelah memperbaiki pengamat QA agar memilih instance aktif di React StrictMode. Perbaikan aplikasi: fokus kembali, jendela tidak aktif inert, Spasi pada papan game, taskbar tidak menyusut, notifikasi tidak memblokir klik konten. Screenshot aktual seluruh aplikasi pada empat ukuran tersedia di .qa/v2/visual; bukti pilihan akan disalin pada X10.
 
+
+## X10 — PASS
+Branding DIMAS.OS / 2.0 dan versi 2.0.0-rc.1 konsisten; menu empat kelompok, header Rekruter mobile ringkas, kontrol jendela 44px, runtime dibersihkan dari sepuluh aset tidak terpakai. Typecheck/build/npm test PASS. Build produksi localhost:4173: qa-browser X10 dan qa-regression seluruhnya PASS pada empat viewport, 82 aset HTTP 200, storage/fallback audio PASS. Capture aktual empat viewport selesai; 17 gambar pilihan disimpan di docs/screenshots dan diperiksa visual. Capture desktop/menu menunggu ikon selesai dimuat. README, CHANGELOG, V2-QA, version control dan rollback diperbarui. Source 166.104 byte, runtime 902.326 byte, dist 1.258.490 byte; node_modules tetap 59.843.400 byte. Baseline remote main dan peeled v1.0.0 diverifikasi tetap 2b4979409a694ba37b0e270b08db1fa000dd75dc sebelum checkpoint RC.
+
+Semua X00–X10 PASS. Release candidate siap untuk annotated tag dan draft PR. Tidak ada merge, deployment, atau tag final v2.0.0.
+

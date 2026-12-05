@@ -1,0 +1,36 @@
+# Changelog
+
+## 2.0.0-rc.1
+
+### Ditambahkan
+
+- Terminal whitelist, history, alias, navigasi aplikasi, dan rahasia.
+- Dialog JSON bercabang serta easter eggs lampu/latihan/terminal.
+- Jurnal misi, reward penjelajah, notifikasi, skor, dan schema penyimpanan versi 2.
+- Empat suasana ruangan dan waktu lokal, sprite ringan, cuaca, pencahayaan.
+- Peta dan scene Bawean/UNESA dengan tujuh hotspot tambahan.
+- Pengaturan wallpaper, tema, audio, animasi, dan reduced motion.
+- Pengelola audio global, tiga trek lokal, fallback MP3, seek/loop/mute.
+- Tiga permainan DOM dengan model teruji dan kontrol keyboard/sentuh.
+- Mode Rekruter, bukti proyek pada Pohon Keahlian, dan Notepad.
+- Jalur langsung `?mode=recruiter`, menu dikelompokkan, dokumentasi dan QA empat viewport.
+
+### Diperbaiki
+
+- Pemulihan fokus jendela, menu Escape, fokus dialog, dan jendela tidak aktif inert.
+- Taskbar mempertahankan lebar tombol dan menggulir ke aplikasi aktif.
+- Notifikasi tidak memblokir klik konten; tombol tutup tetap interaktif.
+- Spasi menjeda Snake/Pong dari papan; loop berhenti ketika tidak aktif.
+- Tombol kontrol mobile lebih besar, header Rekruter lebih ringkas.
+- Pesan audio dibersihkan setelah pemutaran fallback berhasil.
+- Aset kit yang tidak digunakan dikeluarkan dari runtime.
+
+### Dipertahankan
+
+- Tampilan dan fitur versi 1.0, SVG, explorer, data proyek terverifikasi, kontak/perjalanan dari pemilik.
+- Baseline `main` dan annotated tag `v1.0.0`; LocalStorage v1 tetap utuh.
+- Placeholder jujur untuk CV, sertifikat, screenshot asli, Nutriva/Struktiva.
+
+## 1.0.0
+
+MVP retro OS, satu ruang developer, explorer kategori, halaman portofolio, mobile, aksesibilitas dasar; koreksi proporsi hover, email/LinkedIn, dan perjalanan studi/praktikum. Baseline tersimpan pada `2b4979409a694ba37b0e270b08db1fa000dd75dc`.

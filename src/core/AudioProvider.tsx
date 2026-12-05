@@ -21,7 +21,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     const audio = music.current;
     if (!audio) return;
     requested.current = true;
-    void audio.play().catch(() => { if (requested.current) setState(current => ({ ...current, playing: false, error: 'Audio belum dapat diputar. Coba tekan Putar kembali.' })); });
+    void audio.play().catch(() => { if (requested.current && audio.paused) setState(current => ({ ...current, playing: false, error: 'Audio belum dapat diputar. Coba tekan Putar kembali.' })); });
   }, []);
   const select = useCallback((index: number, start = false) => {
     const audio = music.current;
@@ -39,7 +39,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     const audio = new Audio(); const sfx = new Audio();
     audio.preload = 'none'; sfx.preload = 'none'; music.current = audio; effect.current = sfx;
     audio.loop = prefs.current.loop; setVolume();
-    const update = () => setState(current => ({ ...current, index: track.current, playing: !audio.paused, time: Number.isFinite(audio.currentTime) ? audio.currentTime : 0, duration: Number.isFinite(audio.duration) ? audio.duration : 0 }));
+    const update = () => setState(current => ({ ...current, index: track.current, playing: !audio.paused, error: audio.paused ? current.error : '', time: Number.isFinite(audio.currentTime) ? audio.currentTime : 0, duration: Number.isFinite(audio.duration) ? audio.duration : 0 }));
     const onEnded = () => { if (requested.current) select(track.current + 1, true); };
     const onError = () => {
       if (!fallback.current) { fallback.current = true; audio.src = playlist[track.current].fallback.replace('assets/', '/assets/v2/'); if (requested.current) attempt(); }

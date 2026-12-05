@@ -26,10 +26,15 @@ const labels: Record<AppId, string> = {
   contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', recruiter: 'Mode Rekruter', 'skill-tree': 'Pohon Keahlian', journal: 'Catatan Developer', arcade: 'Arkade Retro', settings: 'Pengaturan', music: 'Pemutar Musik', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  recruiter: 'v2/recruiter', 'skill-tree': 'v2/skill-tree', journal: 'v2/catatan', arcade: 'v2/mini-game', settings: 'v2/pengaturan', music: 'v2/musik', terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  cv: 'tentang-saya', help: 'komputer-saya', recruiter: 'v2/recruiter', 'skill-tree': 'v2/skill-tree', journal: 'v2/catatan', arcade: 'v2/mini-game', settings: 'v2/pengaturan', music: 'v2/musik', terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['recruiter', 'skill-tree', 'journal', 'arcade', 'settings', 'music', 'terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuGroups: { label: string; apps: AppId[] }[] = [
+  { label: 'Portofolio', apps: ['recruiter', 'about', 'projects', 'skill-tree', 'skills', 'journey', 'achievements', 'contact'] },
+  { label: 'Petualangan', apps: ['adventure', 'world-map', 'missions', 'visitor-achievements'] },
+  { label: 'Ruang santai', apps: ['arcade', 'music', 'journal'] },
+  { label: 'Sistem & bantuan', apps: ['settings', 'terminal', 'cv', 'help'] },
+];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
@@ -40,7 +45,7 @@ function Icon({ name, size = 32 }: { name: string; size?: number }) {
 function Boot({ finish, recruit }: { finish: () => void; recruit: () => void }) {
   useEffect(() => { const timer = window.setTimeout(finish, 2300); return () => window.clearTimeout(timer); }, [finish]);
   return <main className="boot" aria-label="Pembukaan DIMAS.OS">
-    <div className="boot-stamp">DIMAS.OS / SISTEM INISIALISASI</div>
+    <div className="boot-stamp">DIMAS.OS / 2.0 — SISTEM INISIALISASI</div>
     <div className="boot-monitor"><span>D:</span></div>
     <h1>DIMAS.OS</h1><strong>PETUALANGAN DIGITAL</strong><p>Jelajahi dunia kecilku.</p>
     <div className="boot-progress" aria-hidden="true"><span /></div>
@@ -97,7 +102,7 @@ export default function App() {
   function activate(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); }
   if (booting) return <Boot finish={() => setBooting(false)} recruit={() => { setBooting(false); open('recruiter'); }} />;
   return <div className={`desktop theme-${preferences.theme}${reduced ? ' motion-reduced' : ''}`} data-wallpaper={preferences.wallpaper} style={{ '--wallpaper': `url(/assets/v2/wallpapers/${preferences.wallpaper}.png)` } as CSSProperties}>
-    <div className="desktop-topline"><strong>DIMAS.OS / SISTEM PRIBADI</strong><span>Jelajahi dunia kecilku.</span></div>
+    <div className="desktop-topline"><strong>DIMAS.OS / 2.0</strong><span>Jelajahi dunia kecilku.</span></div>
     <div className="mobile-home"><div className="mobile-hero"><div><strong>DIMAS.OS</strong><p>Jelajahi dunia kecilku.</p><b>Halo, saya Dimas Abdus Syukur.</b><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan →</button><button className="retro-button" onClick={() => open('recruiter')}>Mode Rekruter →</button></div><img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" /></div><h2>APLIKASI</h2><nav className="mobile-app-grid" aria-label="Aplikasi mobile">{(['adventure', 'projects', 'about', 'skills', 'journey', 'achievements', 'contact'] as AppId[]).map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} /><span>{shortLabels[id] ?? labels[id]}</span></button>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" /><span>GitHub ↗</span></a><button onClick={() => open('help')}><Icon name="komputer-saya" /><span>Panduan</span></button></nav><p>CV tersedia setelah berkas asli diberikan. <button onClick={() => open('cv')}>Lihat status CV</button></p></div>
     <nav className="desktop-icons" aria-label="Pintasan desktop">
       <button className="desktop-icon" onClick={() => open('welcome')}><Icon name="komputer-saya" /><span>Komputer Saya</span></button>
@@ -106,10 +111,10 @@ export default function App() {
     </nav>
     <div className="desktop-center" aria-hidden="true"><div className="wall-monitor"><span>D:</span></div></div>
     <aside className="quick-access" aria-label="Akses cepat"><h2>AKSES CEPAT / REKRUTER</h2><button onClick={() => open('recruiter')}>Mode Rekruter →</button><button onClick={() => open('projects')}>Lihat proyek ↗</button><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a><button onClick={() => open('contact')}>Kontak ↗</button><button className="muted-link" onClick={() => open('cv')}>CV / menunggu berkas</button></aside>
-    <div className="desktop-watermark" aria-hidden="true"><strong>DIMAS.OS</strong><small>DESKTOP PRIBADI / 01</small></div>
+    <div className="desktop-watermark" aria-hidden="true"><strong>DIMAS.OS</strong><small>DESKTOP PRIBADI / 2.0</small></div>
     <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} close={() => close(item.id)} viewProject={viewProject} projectRequest={projectRequest} /></Suspense></WindowFrame>)}</div>
-    {startOpen && <nav className="start-menu" aria-label="Menu Mulai"><div className="start-brand">DIMAS.OS</div><div className="start-items">{menuApps.map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} size={25} />{labels[id]}</button>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" size={25} />GitHub ↗</a><p>Akses cepat tersedia tanpa bermain.</p></div></nav>}
-    <footer className="taskbar"><button className={`start-button${startOpen ? ' pressed' : ''}`} onClick={() => setStartOpen(!startOpen)} aria-expanded={startOpen}><span className="start-logo">▦</span> Mulai</button><div className="taskbar-windows">{windows.map(item => <button key={item.id} className={active === item.id ? 'task-active' : ''} onClick={() => activate(item.id)}>{iconNames[item.id] && <Icon name={iconNames[item.id]!} size={18} />}{labels[item.id]}</button>)}</div><span className="taskbar-version">DIMAS.OS / 1.0</span><time aria-label="Waktu setempat">{time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} <span>ID</span></time></footer>
+    {startOpen && <nav className="start-menu" aria-label="Menu Mulai"><div className="start-brand">DIMAS.OS / 2.0</div><div className="start-items">{menuGroups.map(group => <section className="start-group" key={group.label}><h2>{group.label}</h2>{group.apps.map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} size={25} />{labels[id]}</button>)}</section>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" size={25} />GitHub ↗</a><p>Akses cepat tersedia tanpa bermain.</p></div></nav>}
+    <footer className="taskbar"><button className={`start-button${startOpen ? ' pressed' : ''}`} onClick={() => setStartOpen(!startOpen)} aria-expanded={startOpen}><span className="start-logo">▦</span> Mulai</button><div className="taskbar-windows">{windows.map(item => <button key={item.id} className={active === item.id ? 'task-active' : ''} onClick={() => activate(item.id)}>{iconNames[item.id] && <Icon name={iconNames[item.id]!} size={18} />}{labels[item.id]}</button>)}</div><span className="taskbar-version">DIMAS.OS / 2.0</span><time aria-label="Waktu setempat">{time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} <span>ID</span></time></footer>
   </div>;
 }
 
@@ -127,7 +132,7 @@ function Placeholder({ id, open, active, scene, visit, close, viewProject, proje
   if (id === 'projects') return <ProjectExplorer open={open} request={projectRequest} />;
   if (id === 'about' || id === 'skills' || id === 'journey' || id === 'achievements' || id === 'contact') return <PortfolioPage id={id} open={open} />;
   if (id === 'help') return <div className="plain-panel"><h1>Panduan petualangan</h1><p>Ketuk objek di gambar atau pilih namanya pada daftar. Karakter akan mendekat, lalu membuka catatan atau aplikasi terkait. Lampu dan jendela dapat diubah. Semua objek bisa dipilih dengan tombol Tab dan Enter.</p><button className="retro-button" onClick={() => open('adventure')}>Kembali ke ruang</button></div>;
-  if (id === 'welcome') return <div className="plain-panel"><h1>Selamat datang di DIMAS.OS</h1><p>Pilih jalurmu: lihat karya langsung atau jelajahi ruang developer.</p><div className="button-row"><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan</button><button className="retro-button" onClick={() => open('projects')}>Lihat proyek</button></div></div>;
+  if (id === 'welcome') return <div className="plain-panel"><small>DIMAS.OS / 2.0 · 2.0.0-rc.1</small><h1>Selamat datang di DIMAS.OS</h1><p>Pilih jalurmu: lihat karya langsung atau jelajahi ruang developer.</p><div className="button-row"><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan</button><button className="retro-button" onClick={() => open('projects')}>Lihat proyek</button></div></div>;
   if (id === 'cv') return <div className="plain-panel"><h1>CV belum tersedia</h1><p>Berkas CV belum disertakan pada sumber. Kunjungi GitHub atau hubungi melalui kanal yang sudah terverifikasi.</p><a className="retro-button" href={github} target="_blank" rel="noreferrer">Buka GitHub ↗</a></div>;
   return <div className="plain-panel"><h1>{labels[id]}</h1><p>Ruang ini sedang disiapkan.</p></div>;
 }
