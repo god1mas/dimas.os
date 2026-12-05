@@ -16,6 +16,7 @@ const WorldMap = lazy(() => import('./world/WorldMap'));
 
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
+import AppErrorBoundary from './AppErrorBoundary';
 
 export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal' | 'settings' | 'music' | 'arcade' | 'recruiter' | 'skill-tree' | 'journal';
 type WindowState = { id: AppId; minimized: boolean };
@@ -78,7 +79,18 @@ export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [time, setTime] = useState(() => new Date());
   const active = [...windows].reverse().find(item => !item.minimized)?.id;
-  useEffect(() => { const interval = window.setInterval(() => setTime(new Date()), 30_000); return () => window.clearInterval(interval); }, []);
+  useEffect(() => {
+    let interval: number | undefined;
+    const syncClock = () => {
+      window.clearInterval(interval);
+      if (document.hidden) return;
+      setTime(new Date());
+      interval = window.setInterval(() => setTime(new Date()), 30_000);
+    };
+    document.addEventListener('visibilitychange', syncClock);
+    syncClock();
+    return () => { document.removeEventListener('visibilitychange', syncClock); window.clearInterval(interval); };
+  }, []);
   useEffect(() => {
     document.querySelector('.task-active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const target = pendingFocus.current; pendingFocus.current = null;
@@ -112,7 +124,7 @@ export default function App() {
     <div className="desktop-center" aria-hidden="true"><div className="wall-monitor"><span>D:</span></div></div>
     <aside className="quick-access" aria-label="Akses cepat"><h2>AKSES CEPAT / REKRUTER</h2><button onClick={() => open('recruiter')}>Mode Rekruter →</button><button onClick={() => open('projects')}>Lihat proyek ↗</button><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a><button onClick={() => open('contact')}>Kontak ↗</button><button className="muted-link" onClick={() => open('cv')}>CV / menunggu berkas</button></aside>
     <div className="desktop-watermark" aria-hidden="true"><strong>DIMAS.OS</strong><small>DESKTOP PRIBADI / 2.0</small></div>
-    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} close={() => close(item.id)} viewProject={viewProject} projectRequest={projectRequest} /></Suspense></WindowFrame>)}</div>
+    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><AppErrorBoundary onClose={() => close(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} close={() => close(item.id)} viewProject={viewProject} projectRequest={projectRequest} /></Suspense></AppErrorBoundary></WindowFrame>)}</div>
     {startOpen && <nav className="start-menu" aria-label="Menu Mulai"><div className="start-brand">DIMAS.OS / 2.0</div><div className="start-items">{menuGroups.map(group => <section className="start-group" key={group.label}><h2>{group.label}</h2>{group.apps.map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} size={25} />{labels[id]}</button>)}</section>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" size={25} />GitHub ↗</a><p>Akses cepat tersedia tanpa bermain.</p></div></nav>}
     <footer className="taskbar"><button className={`start-button${startOpen ? ' pressed' : ''}`} onClick={() => setStartOpen(!startOpen)} aria-expanded={startOpen}><span className="start-logo">▦</span> Mulai</button><div className="taskbar-windows">{windows.map(item => <button key={item.id} className={active === item.id ? 'task-active' : ''} onClick={() => activate(item.id)}>{iconNames[item.id] && <Icon name={iconNames[item.id]!} size={18} />}{labels[item.id]}</button>)}</div><span className="taskbar-version">DIMAS.OS / 2.0</span><time aria-label="Waktu setempat">{time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} <span>ID</span></time></footer>
   </div>;
