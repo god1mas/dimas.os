@@ -28,3 +28,6 @@ Dynamic living room: empat mode, waktu lokal otomatis, lampu on/off, hujan, spri
 
 ## X02 — PASS
 Peta dunia dan tiga lokasi, lazy import scene, gerak dalam walkBounds, tujuh hotspot luar ruang, tombol kembali, dan navigasi keyboard/sentuh. Typecheck/build serta scripts/qa-browser.cjs X02 PASS pada desktop/mobile. Seluruh hotspot Bawean/UNESA diuji. Push X01 sempat gagal koneksi, retry berhasil tanpa perubahan history.
+
+## X03 — PASS
+Dialog JSON bercabang, pilihan kembali/tutup, Escape dan fokus pulih; rahasia lampu serta latihan dengan deduplikasi sesi dan notifikasi. Hobi yang belum dikonfirmasi ditandai draf. Typecheck/build dan scripts/qa-browser.cjs X03 PASS. Komponen dialog tidak memasang listener ketika scene tidak aktif.

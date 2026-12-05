@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AppId } from './App';
 import ambience from './data/v2/ambience.json';
+import Dialogue from './world/Dialogue';
+import { useOS } from './core/OSContext';
+import { emit } from './core/events';
+import secrets from './data/v2/easter-eggs.json';
 import { localAmbience, usePageActivity, useSystemMotion } from './hooks/environment';
 
 type ObjectId = 'computer' | 'books' | 'map' | 'certificate' | 'notes' | 'lamp' | 'window' | 'dumbbell' | 'phone' | 'character';
@@ -19,6 +23,11 @@ const objects: RoomObject[] = [
 ];
 
 export default function AdventureRoom({ open, active = true }: { open: (id: AppId) => void; active?: boolean }) {
+  const { discover } = useOS();
+  const lampCount = useRef(0);
+  const trigger = useRef<HTMLElement | null>(null);
+  const [exercise, setExercise] = useState(false);
+  const [stars, setStars] = useState(false);
   const [characterX, setCharacterX] = useState(173);
   const [showMarkers, setShowMarkers] = useState(false);
   const [lampOn, setLampOn] = useState(true);
@@ -33,7 +42,9 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
   const [moving, setMoving] = useState(false);
   const [visited, setVisited] = useState<ObjectId[]>([]);
   const timer = useRef<number | null>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeDialog = () => { setDialog(null); trigger.current?.focus(); };
+  useEffect(() => { if (!exercise) return; const timer = window.setTimeout(() => setExercise(false), 2400); return () => clearTimeout(timer); }, [exercise]);
+  useEffect(() => { if (!stars) return; const timer = window.setTimeout(() => setStars(false), 2800); return () => clearTimeout(timer); }, [stars]);
   useEffect(() => {
     if (!playing) { if (timer.current !== null) clearTimeout(timer.current); setMoving(false); return; }
     setHour(new Date().getHours());
@@ -43,28 +54,21 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
   useEffect(() => {
     if (!playing || reduced) { setPose('idle'); return; }
     let frame = 0;
-    const poses = moving ? ['walk-01', 'walk-02', 'walk-03', 'walk-02'] : ['idle', 'idle', 'idle', 'idle', 'blink'];
+    const poses = exercise ? ['exercise-01', 'exercise-02'] : moving ? ['walk-01', 'walk-02', 'walk-03', 'walk-02'] : ['idle', 'idle', 'idle', 'idle', 'blink'];
     const animation = window.setInterval(() => { frame++; setPose(poses[frame % poses.length]); }, moving ? 120 : 800);
     return () => clearInterval(animation);
-  }, [playing, reduced, moving]);
+  }, [playing, reduced, moving, exercise]);
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
-  useEffect(() => {
-    if (!dialog) return;
-    dialogRef.current?.querySelector('button')?.focus();
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setDialog(null); };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [dialog]);
-
   function interact(item: RoomObject) {
+    trigger.current = document.activeElement as HTMLElement;
     if (timer.current !== null) window.clearTimeout(timer.current);
     setDialog(null);
     setVisited(current => current.includes(item.id) ? current : [...current, item.id]);
     const finish = () => {
       setMoving(false);
-      if (item.id === 'lamp') setLampOn(current => !current);
+      if (item.id === 'lamp') { setLampOn(current => !current); lampCount.current++; if (lampCount.current === 5) { discover('lamp-ritual', secrets[0].reward); setStars(true); } }
       else if (item.id === 'window') setMode(current => current === 'pagi' ? 'sore' : current === 'sore' ? 'malam' : current === 'malam' ? 'hujan' : 'pagi');
-      else if (item.id === 'character' || item.id === 'dumbbell') setDialog(item);
+      else if (item.id === 'character' || item.id === 'dumbbell') { setDialog(item); if (item.id === 'character') emit('profile:viewed', 'profile'); }
       else if (item.app) open(item.app);
     };
     if (reduced || item.id === 'character') { setCharacterX(item.x); finish(); return; }
@@ -80,18 +84,14 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
       <img className="scene-image" src={background} alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
       {effectiveMode === 'hujan' && <div className="rain-overlay" aria-hidden="true" />}
       <img className="environment-overlay monitor-overlay" src="/assets/v2/effects/monitor-glow.png" alt="" />
+      {stars && <img className="environment-overlay" src="/assets/v2/effects/night-stars.png" alt="" />}
       <img className="room-character" src={`/assets/v2/characters/${pose}.png`} alt="" aria-hidden="true" style={{ left: `${characterX / 400 * 100}%` }} />
       {objects.map(item => <button key={item.id} className={`hotspot hotspot-${item.id}${showMarkers ? ' markers-on' : ''}`}
         style={{ left: `${(item.id === 'character' ? characterX : item.x) / 400 * 100}%`, top: `${item.y / 206 * 100}%` }}
         aria-label={`Interaksi: ${item.label}`} title={item.label} onClick={() => interact(item)}><span>{showMarkers ? objects.indexOf(item) + 1 : item.label}</span></button>)}
-      {dialog && <div className="character-dialog" role="dialog" aria-label={`Dialog ${dialog.label}`} ref={dialogRef}>
-        <img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" />
-        <div><strong>{dialog.id === 'character' ? 'DIMAS' : dialog.label.toUpperCase()}</strong><h2>{dialog.id === 'character' ? 'Halo! Selamat datang di ruang kerjaku.' : dialog.description}</h2>
-          {dialog.id === 'character' && <p>Di sini aku belajar, membuat proyek, dan mencoba ide baru.</p>}
-          <div className="dialog-actions">{dialog.id === 'character' && <><button className="retro-button" onClick={() => { setDialog(null); open('projects'); }}>Lihat proyekku</button><button className="retro-button" onClick={() => { setDialog(null); open('about'); }}>Kenalan lebih dekat</button></>}<button className="retro-button" onClick={() => setDialog(null)}>Tutup</button></div>
-        </div>
-      </div>}
+
     </div>
+    {dialog && playing && <Dialogue key={dialog.id} start={dialog.id === 'character' ? 'root' : 'hobby'} close={closeDialog} open={open} exercise={() => { setExercise(true); discover('exercise', 'Saatnya latihan! Rahasia gerakan ditemukan.'); }} />}
     <div className="mobile-room-intro"><strong>DIMAS</strong><h2>Mau melihat apa?</h2><p>Ketuk objek atau gunakan daftar di bawah.</p></div>
     <div className="room-footer"><div><strong>PETUNJUK</strong><p>Klik objek atau gunakan daftar di bawah. Karakter akan mendekati objek.</p></div><div className="room-footer-actions"><button className="retro-button" onClick={() => setShowMarkers(!showMarkers)} aria-pressed={showMarkers}>{showMarkers ? 'Sembunyikan objek' : 'Tampilkan objek'}</button><button className="retro-button" onClick={() => open('help')}>Bantuan</button></div></div>
     <div className="object-navigation"><h2>AKSES CEPAT / OBJEK</h2><div>{objects.map(item => <button key={item.id} onClick={() => interact(item)}>{item.label}</button>)}</div></div>

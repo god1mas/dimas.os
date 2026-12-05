@@ -31,6 +31,18 @@ async function launchApp(page, name) {
       assert.equal(await page.locator('.rain-overlay').count(), 1);
       assert.equal(await page.locator('.scene-paused').count(), 1, 'Reduced motion stops animation');
       await page.getByLabel('Suasana', { exact: true }).selectOption('otomatis');
+      if (Number(phase.slice(1)) >= 3) {
+        await page.getByRole('button', { name: 'Karakter Dimas', exact: true }).click();
+        const dialog = page.getByRole('dialog', { name: 'Dialog Dimas', exact: true });
+        await dialog.getByRole('button', { name: 'Tentang saya', exact: true }).click();
+        await dialog.getByText(/mahasiswa S1 Teknik Informatika/).waitFor();
+        await dialog.getByRole('button', { name: 'Kembali', exact: true }).click();
+        await dialog.getByRole('button', { name: 'Hobi saya', exact: true }).click();
+        await dialog.getByText(/belum dikonfirmasi/).waitFor();
+        await page.keyboard.press('Escape');
+        assert.equal(await dialog.count(), 0);
+        assert.ok(await page.getByRole('button', { name: 'Karakter Dimas', exact: true }).evaluate(el => el === document.activeElement));
+      }
       if (phase !== 'X01') {
         for (const [name, objects] of [['Pesisir Bawean', ['Perahu', 'Rumah pesisir', 'Papan petunjuk', 'Bangku']], ['Kampus UNESA', ['Gedung kampus', 'Papan kegiatan', 'Bangku kampus']]]) {
           await launchApp(page, 'Peta Dunia');
