@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-rc.1 — Phase 09.1
+
+- Jendela desktop dapat dipindah, diubah dari delapan arah, dimaksimalkan, dipulihkan, dan di-snap ke kiri, kanan, atau atas dengan pratinjau.
+- Ukuran dan posisi normal tersimpan per aplikasi dalam namespace LocalStorage v2; Pengaturan menyediakan reset tata letak terpisah dari preferensi dan progres.
+- Taskbar dapat mengaktifkan, meminimalkan, atau memulihkan jendela. Menu title bar menyediakan kontrol gerak dan ukuran melalui keyboard.
+- Layout mobile tetap memenuhi layar dengan kontrol sentuh 44 px; konten explorer dan portofolio menyesuaikan lebar jendela.
+
+
 ## 2.0.0-rc.1
 
 ### Ditambahkan
