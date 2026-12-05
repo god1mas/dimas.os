@@ -128,6 +128,24 @@ async function launchApp(page, name) {
         await page.getByRole('status').filter({ hasText: 'X menang' }).waitFor();
         assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('dimas-os:v2:state')).highScores.ttt), 10);
       }
+      if (Number(phase.slice(1)) >= 8) {
+        await launchApp(page, 'Mode Rekruter');
+        await page.locator('.featured-projects article').first().waitFor();
+        assert.equal(await page.locator('.featured-projects article').count(), 8);
+        await page.locator('.featured-projects button').first().click();
+        await page.locator('.os-window.active.window-projects').waitFor();
+        await launchApp(page, 'Pohon Keahlian');
+        await page.getByRole('button', { name: 'Aplikasi Mobile', exact: true }).click();
+        await page.locator('.evidence-list button').first().click();
+        await page.locator('.os-window.active.window-projects').getByRole('heading', { name: /KelasKu/i }).waitFor();
+        await launchApp(page, 'Catatan Developer');
+        await page.locator('.note-status').getByText(/belum dikonfirmasi/).waitFor();
+        await page.getByRole('button', { name: /Studi & pengalaman praktikum/ }).click();
+        await page.locator('.note-body').getByText(/September/).waitFor();
+        await page.goto(base + '/?mode=recruiter');
+        await page.locator('.os-window.active.window-recruiter').waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Lewati pembukaan' }).count(), 0);
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
       await page.waitForFunction(() => [...document.images].filter(img => { const r = img.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && !img.closest('.os-window:not(.active)'); }).every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));

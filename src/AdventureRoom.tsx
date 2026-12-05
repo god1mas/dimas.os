@@ -11,10 +11,10 @@ type ObjectId = 'computer' | 'books' | 'map' | 'certificate' | 'notes' | 'lamp' 
 type RoomObject = { id: ObjectId; label: string; x: number; y: number; description: string; app?: AppId };
 const objects: RoomObject[] = [
   { id: 'computer', label: 'Komputer', x: 167, y: 91, description: 'Di komputer ini kamu bisa membuka arsip proyek.', app: 'projects' },
-  { id: 'books', label: 'Rak buku', x: 342, y: 65, description: 'Rak ini menyimpan kelompok keahlian yang saya pelajari.', app: 'skills' },
+  { id: 'books', label: 'Rak buku', x: 342, y: 65, description: 'Rak ini menyimpan kelompok keahlian yang saya pelajari.', app: 'skill-tree' },
   { id: 'map', label: 'Peta Bawean', x: 157, y: 43, description: 'Pilih lokasi yang ingin dijelajahi.', app: 'world-map' },
   { id: 'certificate', label: 'Sertifikat', x: 220, y: 41, description: 'Dokumen pencapaian akan ditampilkan ketika berkas aslinya tersedia.', app: 'achievements' },
-  { id: 'notes', label: 'Papan catatan', x: 274, y: 46, description: 'Catatan proyek terhubung ke arsip karya.', app: 'projects' },
+  { id: 'notes', label: 'Papan catatan', x: 274, y: 46, description: 'Catatan belajar dan pengembangan proyek.', app: 'journal' },
   { id: 'lamp', label: 'Lampu', x: 268, y: 86, description: 'Nyalakan atau matikan lampu meja.' },
   { id: 'window', label: 'Jendela', x: 64, y: 62, description: 'Ubah suasana di luar jendela.' },
   { id: 'dumbbell', label: 'Dumbbell', x: 340, y: 181, description: 'Sesekali saya beristirahat dan bergerak setelah lama di depan layar.' },

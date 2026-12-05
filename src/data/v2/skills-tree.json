@@ -1,0 +1,89 @@
+{
+  "disclaimer": "Kelompok pembelajaran dan teknologi, bukan sertifikasi atau tingkat kemahiran. Bukti proyek harus dipetakan terhadap src/data/projects.ts aktual.",
+  "nodes": [
+    {
+      "id": "root",
+      "label": "Informatika",
+      "parent": null,
+      "evidenceProjectNames": []
+    },
+    {
+      "id": "web",
+      "label": "Pengembangan Web",
+      "parent": "root",
+      "evidenceProjectNames": [
+        "UMKM Desa Sungairujing",
+        "Donatnya Rakyat"
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Aplikasi Mobile",
+      "parent": "root",
+      "evidenceProjectNames": [
+        "Kelasku"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data & ML",
+      "parent": "root",
+      "evidenceProjectNames": [
+        "Market Basket Analysis",
+        "Edupredict"
+      ]
+    },
+    {
+      "id": "iot",
+      "label": "Internet of Things",
+      "parent": "root",
+      "evidenceProjectNames": [
+        "Ecohome"
+      ]
+    },
+    {
+      "id": "frontend",
+      "label": "React & TypeScript",
+      "parent": "web",
+      "evidenceProjectNames": []
+    },
+    {
+      "id": "database",
+      "label": "Basis Data",
+      "parent": "web",
+      "evidenceProjectNames": []
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter",
+      "parent": "mobile",
+      "evidenceProjectNames": [
+        "Kelasku"
+      ]
+    },
+    {
+      "id": "analytics",
+      "label": "Analisis Data",
+      "parent": "data",
+      "evidenceProjectNames": [
+        "Market Basket Analysis"
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "Machine Learning",
+      "parent": "data",
+      "evidenceProjectNames": [
+        "Edupredict"
+      ]
+    },
+    {
+      "id": "mqtt",
+      "label": "MQTT & Sensor",
+      "parent": "iot",
+      "evidenceProjectNames": [
+        "Ecohome"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 import { emit } from './core/events';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { AppId } from './App';
 import { categories, projects } from './data/projects';
 import type { ProjectCategory } from './data/projects';
 import PortfolioSidebar from './PortfolioSidebar';
 
-export default function ProjectExplorer({ open }: { open: (id: AppId) => void }) {
+export default function ProjectExplorer({ open, request }: { open: (id: AppId) => void; request?: { id: string; nonce: number } | null }) {
   const [category, setCategory] = useState<ProjectCategory | 'Semua'>('Semua');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  useEffect(() => { if (request && projects.some(project => project.id === request.id)) { setSelectedId(request.id); emit('project:viewed', request.id); } }, [request]);
   const selected = projects.find(project => project.id === selectedId);
   const visible = projects.filter(project => category === 'Semua' || project.category === category);
 

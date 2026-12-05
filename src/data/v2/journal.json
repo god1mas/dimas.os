@@ -1,0 +1,20 @@
+[
+  {
+    "id": "welcome",
+    "title": "Selamat datang di catatan saya",
+    "status": "draft",
+    "body": "DIMAS.OS dirancang sebagai ruang untuk memperkenalkan proyek, pengalaman, dan proses belajar. Catatan ini akan dikembangkan seiring perjalanan."
+  },
+  {
+    "id": "build",
+    "title": "Di balik DIMAS.OS",
+    "status": "draft",
+    "body": "Konsep menggabungkan antarmuka sistem operasi retro dan petualangan 2D. Prosesnya dimulai dari desain Figma, lalu implementasi dan pengujian lokal."
+  },
+  {
+    "id": "learning",
+    "title": "Belajar melalui proyek",
+    "status": "draft",
+    "body": "[Lengkapi dengan pengalaman nyata, tantangan, keputusan teknis, dan pelajaran pribadi. Jangan tampilkan placeholder di produksi.]"
+  }
+]

@@ -43,3 +43,7 @@ Enam wallpaper, tiga tema, suasana/lampu, volume, efek suara opt-in, animasi/red
 
 ## X07 — PASS
 Ular Pixel, Pong Retro vs komputer, Tiga Segaris dua pemain lokal; kontrol keyboard/touch, pause/restart, skor lokal, completion per sesi. Model tests: apple/collision/reversal, paddle/5-point finish, menang/seri. Browser X07: ketiga game dibuka, gerak Snake, pause stabil, Pong berhenti ketika aplikasi lain aktif, kemenangan TTT menyimpan skor 10. Typecheck/build PASS.
+
+## X08 — PASS
+Mode Rekruter dari boot/desktop/menu dan URL ?mode=recruiter; delapan proyek terverifikasi menuju detail yang tepat. Pohon empat bidang dengan filter teknologi dan bukti proyek. Catatan developer memisahkan draf kit dari pengalaman yang diberikan pemilik. Typecheck/build dan qa-browser X08 PASS pada 1440×900 serta 390×844. Pemeriksaan lazy load pada pengujian diperbaiki sebelum PASS.
+
