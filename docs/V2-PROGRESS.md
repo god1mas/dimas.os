@@ -10,7 +10,12 @@ Sumber instruksi: master prompt yang diberikan pemilik. Ketentuan lama kit tenta
 - Baseline: `npm run typecheck`, `npm run build`, `.qa/smoke.cjs`, `.qa/revision.cjs` PASS. Smoke Chromium desktop 1440×900 dan mobile 390×844.
 - Storage awal bebas 9.154.789.376 byte. node_modules 59.843.400 byte; source 56.643 byte; aset runtime 81.046 byte; dist 357.395 byte.
 - Kit ZIP 4.812.138 byte diekstrak ke `.source/v2/`, tidak masuk Git atau bundle.
-- Perlindungan baseline: MENUNGGU commit, push, verifikasi main/tag, dan branch pengembangan. Implementasi V2 belum dimulai.
+- Perlindungan baseline: PASS. Commit `2b4979409a694ba37b0e270b08db1fa000dd75dc`, remote main dan peeled tag v1.0.0 cocok. develop/v2.0 dibuat dari baseline, dipush, dan working tree bersih. Implementasi V2 belum dimulai saat gate ini diselesaikan.
+- Manifest: 231 entri valid (ukuran + SHA256), 6.174.909 byte hasil ekstraksi. Semua JSON dapat diparse. Preview desktop E01–E18/E27 dan scene diperiksa. Data kit adalah proposal; konten personal yang belum dikonfirmasi harus ditandai draf.
+
+## Pemetaan referensi
+
+E06 → AdventureRoom/suasana; E16–E20 → WorldMap dan scene Bawean/UNESA; E02/E03 → dialog dan rahasia; E04/E05/E21 → misi/reward; E01/E22 → terminal; E07/E14/E25/E26 → pengaturan/audio; E09–E12/E23 → arkade; E08/E13/E15/E24 → rekruter, skill tree, catatan. E27 → komponen retro existing. PNG/SVG mockup tidak masuk runtime.
 
 ## Arsitektur ekspansi
 
