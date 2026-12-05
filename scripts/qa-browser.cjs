@@ -19,7 +19,7 @@ async function launchApp(page, name) {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base);
       await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
-      await launchApp(page, 'Petualangan — Ruang Developer');
+      await launchApp(page, 'Petualangan');
       for (const mode of ['pagi', 'sore', 'malam', 'hujan']) {
         await page.getByLabel('Suasana', { exact: true }).selectOption(mode);
         const on = await page.locator('.scene-image').getAttribute('src');
@@ -31,6 +31,19 @@ async function launchApp(page, name) {
       assert.equal(await page.locator('.rain-overlay').count(), 1);
       assert.equal(await page.locator('.scene-paused').count(), 1, 'Reduced motion stops animation');
       await page.getByLabel('Suasana', { exact: true }).selectOption('otomatis');
+      if (phase !== 'X01') {
+        for (const [name, objects] of [['Pesisir Bawean', ['Perahu', 'Rumah pesisir', 'Papan petunjuk', 'Bangku']], ['Kampus UNESA', ['Gedung kampus', 'Papan kegiatan', 'Bangku kampus']]]) {
+          await launchApp(page, 'Peta Dunia');
+          await page.locator('.os-window.active').getByRole('button', { name: new RegExp(name) }).click();
+          for (const object of objects) {
+            await page.locator('.os-window.active').getByRole('button', { name: object, exact: true }).click();
+            await page.getByRole('dialog', { name: 'Dialog lokasi' }).waitFor();
+            await page.getByRole('button', { name: 'Tutup dialog', exact: true }).click();
+          }
+          await page.locator('.os-window.active').getByRole('button', { name: 'Kembali ke ruang' }).click();
+          await page.getByLabel('Suasana', { exact: true }).waitFor();
+        }
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
       await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));

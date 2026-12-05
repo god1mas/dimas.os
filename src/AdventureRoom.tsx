@@ -8,7 +8,7 @@ type RoomObject = { id: ObjectId; label: string; x: number; y: number; descripti
 const objects: RoomObject[] = [
   { id: 'computer', label: 'Komputer', x: 167, y: 91, description: 'Di komputer ini kamu bisa membuka arsip proyek.', app: 'projects' },
   { id: 'books', label: 'Rak buku', x: 342, y: 65, description: 'Rak ini menyimpan kelompok keahlian yang saya pelajari.', app: 'skills' },
-  { id: 'map', label: 'Peta Bawean', x: 157, y: 43, description: 'Peta ini membuka catatan perjalanan.', app: 'journey' },
+  { id: 'map', label: 'Peta Bawean', x: 157, y: 43, description: 'Pilih lokasi yang ingin dijelajahi.', app: 'world-map' },
   { id: 'certificate', label: 'Sertifikat', x: 220, y: 41, description: 'Dokumen pencapaian akan ditampilkan ketika berkas aslinya tersedia.', app: 'achievements' },
   { id: 'notes', label: 'Papan catatan', x: 274, y: 46, description: 'Catatan proyek terhubung ke arsip karya.', app: 'projects' },
   { id: 'lamp', label: 'Lampu', x: 268, y: 86, description: 'Nyalakan atau matikan lampu meja.' },

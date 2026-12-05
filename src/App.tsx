@@ -1,26 +1,29 @@
-import { useEffect, useState } from 'react';
-import AdventureRoom from './AdventureRoom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { SceneId } from './world/WorldMap';
+const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
+const WorldMap = lazy(() => import('./world/WorldMap'));
+
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
 
-export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help';
+export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map';
 type WindowState = { id: AppId; minimized: boolean };
 const github = 'https://github.com/god1mas';
 const labels: Record<AppId, string> = {
-  welcome: 'Selamat Datang', adventure: 'Petualangan — Ruang Developer', projects: 'Proyek Saya',
+  welcome: 'Selamat Datang', adventure: 'Petualangan', projects: 'Proyek Saya',
   about: 'Tentang Saya', skills: 'Keahlian', journey: 'Perjalanan', achievements: 'Pencapaian',
-  contact: 'Kontak', cv: 'CV', help: 'Bantuan',
+  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['adventure', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuApps: AppId[] = ['adventure', 'world-map', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
 function Icon({ name, size = 32 }: { name: string; size?: number }) {
-  return <img src={`/assets/icons/${name}.svg`} width={size} height={size} alt="" aria-hidden="true" />;
+  return <img src={name.startsWith('v2/') ? `/assets/v2/icons/${name.slice(3)}.svg` : `/assets/icons/${name}.svg`} width={size} height={size} alt="" aria-hidden="true" />;
 }
 
 function Boot({ finish }: { finish: () => void }) {
@@ -47,6 +50,7 @@ function WindowFrame({ id, active, minimized, onFocus, onClose, onMinimize, chil
 }
 
 export default function App() {
+  const [scene, setScene] = useState<SceneId>('developer');
   const [booting, setBooting] = useState(true);
   const [windows, setWindows] = useState<WindowState[]>([]);
   const [startOpen, setStartOpen] = useState(false);
@@ -56,6 +60,7 @@ export default function App() {
   useEffect(() => { if (active) document.querySelector<HTMLButtonElement>('.os-window.active .window-controls button:last-child')?.focus(); }, [active]);
   useEffect(() => { const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') setStartOpen(false); }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, []);
   function open(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
+  function visit(id: SceneId) { setScene(id); open('adventure'); }
   function close(id: AppId) { setWindows(current => current.filter(item => item.id !== id)); }
   function minimize(id: AppId) { setWindows(current => current.map(item => item.id === id ? { ...item, minimized: true } : item)); }
   function activate(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); }
@@ -71,14 +76,15 @@ export default function App() {
     <div className="desktop-center" aria-hidden="true"><div className="wall-monitor"><span>D:</span></div></div>
     <aside className="quick-access" aria-label="Akses cepat"><h2>AKSES CEPAT / RECRUITER</h2><button onClick={() => open('projects')}>Lihat proyek ↗</button><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a><button onClick={() => open('contact')}>Kontak ↗</button><button className="muted-link" onClick={() => open('cv')}>CV / menunggu berkas</button></aside>
     <div className="desktop-watermark" aria-hidden="true"><strong>DIMAS.OS</strong><small>DESKTOP PRIBADI / 01</small></div>
-    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Placeholder id={item.id} open={open} active={active === item.id} /></WindowFrame>)}</div>
+    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} /></Suspense></WindowFrame>)}</div>
     {startOpen && <nav className="start-menu" aria-label="Menu Mulai"><div className="start-brand">DIMAS.OS</div><div className="start-items">{menuApps.map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} size={25} />{labels[id]}</button>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" size={25} />GitHub ↗</a><p>Akses cepat tersedia tanpa bermain.</p></div></nav>}
     <footer className="taskbar"><button className={`start-button${startOpen ? ' pressed' : ''}`} onClick={() => setStartOpen(!startOpen)} aria-expanded={startOpen}><span className="start-logo">▦</span> Mulai</button><div className="taskbar-windows">{windows.map(item => <button key={item.id} className={active === item.id ? 'task-active' : ''} onClick={() => activate(item.id)}>{iconNames[item.id] && <Icon name={iconNames[item.id]!} size={18} />}{labels[item.id]}</button>)}</div><span className="taskbar-version">DIMAS.OS / 1.0</span><time aria-label="Waktu setempat">{time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} <span>ID</span></time></footer>
   </div>;
 }
 
-function Placeholder({ id, open, active }: { id: AppId; open: (id: AppId) => void; active: boolean }) {
-  if (id === 'adventure') return <AdventureRoom open={open} active={active} />;
+function Placeholder({ id, open, active, scene, visit }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void }) {
+  if (id === 'world-map') return <WorldMap visit={visit} />;
+  if (id === 'adventure') return <AdventureWorld open={open} active={active} scene={scene} visit={visit} />;
   if (id === 'projects') return <ProjectExplorer open={open} />;
   if (id === 'about' || id === 'skills' || id === 'journey' || id === 'achievements' || id === 'contact') return <PortfolioPage id={id} open={open} />;
   if (id === 'help') return <div className="plain-panel"><h1>Panduan petualangan</h1><p>Ketuk objek di gambar atau pilih namanya pada daftar. Karakter akan mendekat, lalu membuka catatan atau aplikasi terkait. Lampu dan jendela dapat diubah. Semua objek bisa dipilih dengan tombol Tab dan Enter.</p><button className="retro-button" onClick={() => open('adventure')}>Kembali ke ruang</button></div>;

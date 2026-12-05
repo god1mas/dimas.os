@@ -25,3 +25,6 @@ Setiap fase: typecheck, build, pemeriksaan perilaku relevan, PASS, commit, push.
 
 ## X01 — PASS
 Dynamic living room: empat mode, waktu lokal otomatis, lampu on/off, hujan, sprite idle/jalan, dan aktivitas scene berhenti saat jendela/tab tidak aktif. Typecheck/build serta scripts/qa-browser.cjs X01 PASS (1440×900, 390×844). Selector QA dan label Suasana diperbaiki sebelum PASS. Screenshot .qa/v2/X01-*.png.
+
+## X02 — PASS
+Peta dunia dan tiga lokasi, lazy import scene, gerak dalam walkBounds, tujuh hotspot luar ruang, tombol kembali, dan navigasi keyboard/sentuh. Typecheck/build serta scripts/qa-browser.cjs X02 PASS pada desktop/mobile. Seluruh hotspot Bawean/UNESA diuji. Push X01 sempat gagal koneksi, retry berhasil tanpa perubahan history.
