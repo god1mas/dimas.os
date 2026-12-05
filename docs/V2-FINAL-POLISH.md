@@ -2,7 +2,7 @@
 
 **Status: PASS.** Typecheck, build, model tests, browser regression pada empat viewport, dan skenario gagal unduh lulus.
 
-Tanggal audit: 5 Desember 2026. Branch `develop/v2.0`; dasar audit adalah RC `v2.0.0-rc.1` (`9c53f17241f7559909f28fe65ec7bac68be841b5`). Pemilik menyatakan review manual desain dan pengalaman RC PASS. Pemeriksaan ini mempertahankan desain, seluruh 13 fitur, dan fitur versi 1.0.
+Tanggal audit awal: 5 Desember 2026. Audit ulang: 6 Desember 2026 pada head Phase 09.1 `12b7ae09a2081970503ee3ace08a711883dcd6eb` di branch `develop/v2.0`; dasar rilis tetap RC `v2.0.0-rc.1` (`9c53f17241f7559909f28fe65ec7bac68be841b5`). Pemilik menyatakan review manual desain dan pengalaman RC PASS. Pemeriksaan ini mempertahankan desain, seluruh 13 fitur, dan fitur versi 1.0.
 
 ## Temuan dan perubahan
 
@@ -28,6 +28,7 @@ Build produksi diuji melalui Vite preview lokal. Chromium/Playwright existing di
 | `npm.cmd test` | PASS: validasi state dan schema, model tiga game, jam lokal, tujuan dialog |
 | `npm.cmd run build` | PASS |
 | `npm.cmd run test:browser` | PASS pada 1440×900, 1366×768, 390×844, 360×800; tes fitur, regresi v1, audio, storage dan aset |
+| `npm.cmd run test:window` | PASS pada 1440×900, 1366×768, 390×844, 360×800; drag, resize, snap, maximize, minimize, persistensi dan reset tata letak |
 | `node scripts/qa-error.cjs` | PASS pada 1440×900 dan 390×844: modul Terminal diblokir, pesan gagal tersedia, jendela dapat ditutup, Kontak tetap dapat dibuka |
 | Metadata + favicon di `dist` | PASS |
 | `git diff --check` | PASS |
@@ -36,10 +37,12 @@ Tes browser gagal unduh menggunakan intersepsi lokal untuk mensimulasikan berkas
 
 ## Ukuran build
 
-- Dist: **1.259.320 byte**.
+- Dist: **1.269.782 byte**.
 - Aset runtime di `public/assets`: **902.326 byte**.
-- Entry JavaScript: **265.601 byte**, gzip **82.652 byte**.
+- Entry JavaScript: **272.516 byte**, gzip **84.980 byte**.
 - Dependency tetap React/Vite/TypeScript yang telah ada; tidak ada dependency baru.
+
+Perubahan ukuran dibanding audit awal berasal dari Advanced Window Manager Phase 09.1 yang sudah disetujui dan diuji. Audit ulang Final Polish tidak mengubah kode aplikasi atau desain.
 
 ## Konten yang masih membutuhkan pemilik
 
