@@ -15,3 +15,6 @@ coverage/
 .aws/
 *.pem
 *.key
+
+.vercel
+.env*
