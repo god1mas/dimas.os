@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { SceneId } from './world/WorldMap';
 const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
 import { emit } from './core/events';
@@ -53,7 +53,7 @@ function WindowFrame({ id, active, minimized, onFocus, onClose, onMinimize, chil
   id: AppId; active: boolean; minimized: boolean; onFocus: () => void; onClose: () => void; onMinimize: () => void; children: React.ReactNode;
 }) {
   return <section className={`os-window window-${id}${active ? ' active' : ''}${minimized ? ' minimized' : ''}`}
-    aria-label={labels[id]} onMouseDown={onFocus}>
+    aria-label={labels[id]} inert={!active} onMouseDown={onFocus}>
     <header className="titlebar"><span className="titlebar-label">{iconNames[id] && <Icon name={iconNames[id]} size={19} />}{labels[id]}</span>
       <span className="window-controls"><button aria-label={`Minimalkan ${labels[id]}`} onClick={onMinimize}>_</button><button aria-label={`Tutup ${labels[id]}`} onClick={onClose}>×</button></span>
     </header><div className="window-body">{children}</div>
@@ -63,6 +63,8 @@ function WindowFrame({ id, active, minimized, onFocus, onClose, onMinimize, chil
 export default function App() {
   const { state: saved, reduced } = useOS();
   const preferences = saved.preferences;
+  const returnTargets = useRef(new Map<AppId, HTMLElement>());
+  const pendingFocus = useRef<HTMLElement | null>(null);
   const [scene, setScene] = useState<SceneId>('developer');
   const directRecruiter = new URLSearchParams(location.search).get('mode') === 'recruiter';
   const [projectRequest, setProjectRequest] = useState<{ id: string; nonce: number } | null>(null);
@@ -72,13 +74,26 @@ export default function App() {
   const [time, setTime] = useState(() => new Date());
   const active = [...windows].reverse().find(item => !item.minimized)?.id;
   useEffect(() => { const interval = window.setInterval(() => setTime(new Date()), 30_000); return () => window.clearInterval(interval); }, []);
-  useEffect(() => { if (active) document.querySelector<HTMLButtonElement>('.os-window.active .window-controls button:last-child')?.focus(); }, [active]);
-  useEffect(() => { const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') setStartOpen(false); }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, []);
-  function open(id: AppId) { emit('app:opened', id); if (id === 'about') emit('profile:viewed', 'profile'); setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
+  useEffect(() => {
+    document.querySelector('.task-active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const target = pendingFocus.current; pendingFocus.current = null;
+    if (target?.isConnected && !target.closest('[inert]') && target.getClientRects().length) target.focus();
+    else if (active) document.querySelector<HTMLButtonElement>('.os-window.active .window-controls button:last-child')?.focus();
+    else if (!booting) document.querySelector<HTMLButtonElement>('.start-button')?.focus();
+  }, [active, booting]);
+  useEffect(() => {
+    if (!startOpen) return;
+    document.querySelector<HTMLButtonElement>('.start-items button')?.focus();
+    const dismiss = (event: PointerEvent) => { if (!(event.target as HTMLElement).closest('.start-menu,.start-button')) setStartOpen(false); };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [startOpen]);
+  useEffect(() => { const handler = (event: KeyboardEvent) => { if (event.key === 'Escape' && startOpen) { setStartOpen(false); document.querySelector<HTMLButtonElement>('.start-button')?.focus(); } }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, [startOpen]);
+  function open(id: AppId) { if (document.activeElement instanceof HTMLElement && !document.activeElement.closest('.window-' + id)) returnTargets.current.set(id, document.activeElement); emit('app:opened', id); if (id === 'about') emit('profile:viewed', 'profile'); setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
   function viewProject(id: string) { setProjectRequest(current => ({ id, nonce: (current?.nonce ?? 0) + 1 })); open('projects'); }
   function visit(id: SceneId) { setScene(id); open('adventure'); }
-  function close(id: AppId) { emit('app:closed', id); setWindows(current => current.filter(item => item.id !== id)); }
-  function minimize(id: AppId) { setWindows(current => current.map(item => item.id === id ? { ...item, minimized: true } : item)); }
+  function close(id: AppId) { pendingFocus.current = returnTargets.current.get(id) ?? null; returnTargets.current.delete(id); emit('app:closed', id); setWindows(current => current.filter(item => item.id !== id)); }
+  function minimize(id: AppId) { pendingFocus.current = returnTargets.current.get(id) ?? null; setWindows(current => current.map(item => item.id === id ? { ...item, minimized: true } : item)); }
   function activate(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); }
   if (booting) return <Boot finish={() => setBooting(false)} recruit={() => { setBooting(false); open('recruiter'); }} />;
   return <div className={`desktop theme-${preferences.theme}${reduced ? ' motion-reduced' : ''}`} data-wallpaper={preferences.wallpaper} style={{ '--wallpaper': `url(/assets/v2/wallpapers/${preferences.wallpaper}.png)` } as CSSProperties}>

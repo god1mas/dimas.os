@@ -47,3 +47,7 @@ Ular Pixel, Pong Retro vs komputer, Tiga Segaris dua pemain lokal; kontrol keybo
 ## X08 — PASS
 Mode Rekruter dari boot/desktop/menu dan URL ?mode=recruiter; delapan proyek terverifikasi menuju detail yang tepat. Pohon empat bidang dengan filter teknologi dan bukti proyek. Catatan developer memisahkan draf kit dari pengalaman yang diberikan pemilik. Typecheck/build dan qa-browser X08 PASS pada 1440×900 serta 390×844. Pemeriksaan lazy load pada pengujian diperbaiki sebelum PASS.
 
+
+## X09 — PASS
+Typecheck/build/npm test PASS. qa-browser X09 meliputi empat viewport: 1440×900, 1366×768, 390×844, 360×800. qa-regression PASS pada keempat viewport: hover proporsional, kontak/perjalanan, kategori dan detail proyek, placeholder, semua hotspot developer, dialog/focus trap, terminal/routing, keyboard/touch dan penutupan game. Kasus storage ditolak/rusak, konfirmasi reset dan pelestarian v1 PASS; 92 aset HTTP 200. Audio nyata OGG gagal→MP3, loop/seek/previous/pause PASS melalui --audio-only setelah memperbaiki pengamat QA agar memilih instance aktif di React StrictMode. Perbaikan aplikasi: fokus kembali, jendela tidak aktif inert, Spasi pada papan game, taskbar tidak menyusut, notifikasi tidak memblokir klik konten. Screenshot aktual seluruh aplikasi pada empat ukuran tersedia di .qa/v2/visual; bukti pilihan akan disalin pada X10.
+

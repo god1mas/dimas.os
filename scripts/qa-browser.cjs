@@ -13,7 +13,9 @@ async function launchApp(page, name) {
   fs.mkdirSync('.qa/v2', { recursive: true });
   const browser = await chromium.launch({ headless: true });
   try {
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const viewports = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
+    if (Number(phase.slice(1)) >= 9) viewports.push({ width: 1366, height: 768 }, { width: 360, height: 800 });
+    for (const viewport of viewports) {
       const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
       const errors = [];
       await page.addInitScript(() => { window.__audioPlays = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__audioPlays++; return play.call(this); }; });
@@ -144,6 +146,7 @@ async function launchApp(page, name) {
         await page.locator('.note-body').getByText(/September/).waitFor();
         await page.goto(base + '/?mode=recruiter');
         await page.locator('.os-window.active.window-recruiter').waitFor();
+        await page.locator('.recruiter-intro').waitFor();
         assert.equal(await page.getByRole('button', { name: 'Lewati pembukaan' }).count(), 0);
       }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
@@ -151,6 +154,7 @@ async function launchApp(page, name) {
       assert.equal(errors.length, 0, errors.join('\n'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No page overflow');
       await page.close();
+      console.log(`PASS ${phase}: ${viewport.width}×${viewport.height}`);
     }
     console.log(`PASS ${phase}: ambience, lamp variants, reduced motion, images, console, desktop/mobile`);
   } finally { await browser.close(); }

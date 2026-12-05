@@ -13,6 +13,6 @@ export function useSession(game: GameId, active: boolean) {
   useEffect(() => { const blur = () => setPaused(true); window.addEventListener('blur', blur); return () => window.removeEventListener('blur', blur); }, []);
   const finish = useCallback((score: number) => { if (!awarded.current) { awarded.current = true; recordScore(game, score, id.current); } setPaused(true); }, [game, recordScore]);
   const restart = () => { id.current = game + ':' + crypto.randomUUID(); awarded.current = false; setStarted(true); setPaused(false); };
-  const toggle = () => { setStarted(true); setPaused(value => !value); };
+  const toggle = useCallback(() => { setStarted(true); setPaused(value => !value); }, []);
   return { paused, started, running: available && !paused, toggle, finish, restart };
 }
