@@ -66,6 +66,21 @@ async function launchApp(page, name) {
         await page.getByRole('heading', { name: 'Penjelajah Dunia', exact: true }).waitFor();
         assert.equal(await page.evaluate(() => localStorage.getItem('dimas-os:v2:state')), before);
       }
+      if (Number(phase.slice(1)) >= 5) {
+        await launchApp(page, 'Terminal');
+        const input = page.getByRole('textbox', { name: 'Perintah terminal' });
+        await input.fill('help'); await input.press('Enter');
+        await page.getByRole('log').getByText(/Daftar perintah/).waitFor();
+        await input.fill('<img src=x onerror=alert(1)>'); await input.press('Enter');
+        assert.equal(await page.getByRole('log').locator('img').count(), 0);
+        await input.press('ArrowUp'); assert.equal(await input.inputValue(), '<img src=x onerror=alert(1)>');
+        await input.fill('rahasia'); await input.press('Enter');
+        await page.getByRole('log').getByText(/Pesan rahasia:/).waitFor();
+        await input.fill('github'); await input.press('Enter');
+        assert.equal(await page.getByRole('log').getByRole('link').getAttribute('href'), 'https://github.com/god1mas');
+        await input.fill('cls'); await input.press('Enter');
+        assert.equal(await page.getByRole('log').innerText(), '');
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
       await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));

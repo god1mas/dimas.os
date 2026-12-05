@@ -34,3 +34,6 @@ Dialog JSON bercabang, pilihan kembali/tutup, Escape dan fokus pulih; rahasia la
 
 ## X04 — PASS
 Misi/reward dari JSON, event unik, notifikasi, reset dengan konfirmasi, schema v2 dan namespace dimas-os:v2:state. Typecheck/build, qa-models (korupsi/validasi/deduplikasi/threshold) dan qa-browser X04 (reload mempertahankan progres) PASS. LocalStorage v1 tidak disentuh.
+
+## X05 — PASS
+Terminal whitelist JSON, alias bantuan/clear/cls, history 100 perintah, navigasi panah, integrasi aplikasi, GitHub resmi, rahasia, dan close. Typecheck/build dan qa-browser X05 PASS; input HTML tidak dieksekusi, unknown command aman. Tidak ada eval/shell/network dari parser.

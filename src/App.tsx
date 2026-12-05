@@ -2,25 +2,26 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { SceneId } from './world/WorldMap';
 const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
 import { emit } from './core/events';
+const Terminal = lazy(() => import('./apps/Terminal'));
 const Rewards = lazy(() => import('./apps/Rewards'));
 const WorldMap = lazy(() => import('./world/WorldMap'));
 
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
 
-export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements';
+export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal';
 type WindowState = { id: AppId; minimized: boolean };
 const github = 'https://github.com/god1mas';
 const labels: Record<AppId, string> = {
   welcome: 'Selamat Datang', adventure: 'Petualangan', projects: 'Proyek Saya',
   about: 'Tentang Saya', skills: 'Keahlian', journey: 'Perjalanan', achievements: 'Pencapaian',
-  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
+  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuApps: AppId[] = ['terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
@@ -78,13 +79,14 @@ export default function App() {
     <div className="desktop-center" aria-hidden="true"><div className="wall-monitor"><span>D:</span></div></div>
     <aside className="quick-access" aria-label="Akses cepat"><h2>AKSES CEPAT / RECRUITER</h2><button onClick={() => open('projects')}>Lihat proyek ↗</button><a href={github} target="_blank" rel="noreferrer">GitHub ↗</a><button onClick={() => open('contact')}>Kontak ↗</button><button className="muted-link" onClick={() => open('cv')}>CV / menunggu berkas</button></aside>
     <div className="desktop-watermark" aria-hidden="true"><strong>DIMAS.OS</strong><small>DESKTOP PRIBADI / 01</small></div>
-    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} /></Suspense></WindowFrame>)}</div>
+    <div className="window-layer">{windows.map(item => <WindowFrame key={item.id} id={item.id} active={active === item.id} minimized={item.minimized} onFocus={() => activate(item.id)} onClose={() => close(item.id)} onMinimize={() => minimize(item.id)}><Suspense fallback={<p className="plain-panel" role="status">Memuat aplikasi…</p>}><Placeholder id={item.id} open={open} active={active === item.id} scene={scene} visit={visit} close={() => close(item.id)} /></Suspense></WindowFrame>)}</div>
     {startOpen && <nav className="start-menu" aria-label="Menu Mulai"><div className="start-brand">DIMAS.OS</div><div className="start-items">{menuApps.map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} size={25} />{labels[id]}</button>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" size={25} />GitHub ↗</a><p>Akses cepat tersedia tanpa bermain.</p></div></nav>}
     <footer className="taskbar"><button className={`start-button${startOpen ? ' pressed' : ''}`} onClick={() => setStartOpen(!startOpen)} aria-expanded={startOpen}><span className="start-logo">▦</span> Mulai</button><div className="taskbar-windows">{windows.map(item => <button key={item.id} className={active === item.id ? 'task-active' : ''} onClick={() => activate(item.id)}>{iconNames[item.id] && <Icon name={iconNames[item.id]!} size={18} />}{labels[item.id]}</button>)}</div><span className="taskbar-version">DIMAS.OS / 1.0</span><time aria-label="Waktu setempat">{time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} <span>ID</span></time></footer>
   </div>;
 }
 
-function Placeholder({ id, open, active, scene, visit }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void }) {
+function Placeholder({ id, open, active, scene, visit, close }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void; close: () => void }) {
+  if (id === 'terminal') return <Terminal open={open} close={close} active={active} />;
   if (id === 'missions' || id === 'visitor-achievements') return <Rewards trophies={id === 'visitor-achievements'} />;
   if (id === 'world-map') return <WorldMap visit={visit} />;
   if (id === 'adventure') return <AdventureWorld open={open} active={active} scene={scene} visit={visit} />;
