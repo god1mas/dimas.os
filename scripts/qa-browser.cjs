@@ -1,0 +1,42 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const phase = process.argv[2] || 'X01';
+const base = process.env.QA_URL || 'http://127.0.0.1:5173';
+
+async function launchApp(page, name) {
+  await page.getByRole('button', { name: /Mulai$/ }).click();
+  await page.getByRole('navigation', { name: 'Menu Mulai' }).getByRole('button', { name, exact: true }).click();
+}
+
+(async () => {
+  fs.mkdirSync('.qa/v2', { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.goto(base);
+      await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
+      await launchApp(page, 'Petualangan — Ruang Developer');
+      for (const mode of ['pagi', 'sore', 'malam', 'hujan']) {
+        await page.getByLabel('Suasana', { exact: true }).selectOption(mode);
+        const on = await page.locator('.scene-image').getAttribute('src');
+        await page.getByRole('button', { name: 'Lampu', exact: true }).click();
+        const off = await page.locator('.scene-image').getAttribute('src');
+        assert.notEqual(on, off, 'Lampu must change the actual background');
+        await page.getByRole('button', { name: 'Lampu', exact: true }).click();
+      }
+      assert.equal(await page.locator('.rain-overlay').count(), 1);
+      assert.equal(await page.locator('.scene-paused').count(), 1, 'Reduced motion stops animation');
+      await page.getByLabel('Suasana', { exact: true }).selectOption('otomatis');
+      await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
+      await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+      assert.equal(errors.length, 0, errors.join('\n'));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No page overflow');
+      await page.close();
+    }
+    console.log(`PASS ${phase}: ambience, lamp variants, reduced motion, images, console, desktop/mobile`);
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

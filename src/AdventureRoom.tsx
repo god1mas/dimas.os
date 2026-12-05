@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import type { AppId } from './App';
+import ambience from './data/v2/ambience.json';
+import { localAmbience, usePageActivity, useSystemMotion } from './hooks/environment';
 
 type ObjectId = 'computer' | 'books' | 'map' | 'certificate' | 'notes' | 'lamp' | 'window' | 'dumbbell' | 'phone' | 'character';
 type RoomObject = { id: ObjectId; label: string; x: number; y: number; description: string; app?: AppId };
@@ -17,16 +18,35 @@ const objects: RoomObject[] = [
   { id: 'character', label: 'Karakter Dimas', x: 176, y: 160, description: 'Halo! Selamat datang di ruang kerjaku.' },
 ];
 
-export default function AdventureRoom({ open }: { open: (id: AppId) => void }) {
+export default function AdventureRoom({ open, active = true }: { open: (id: AppId) => void; active?: boolean }) {
   const [characterX, setCharacterX] = useState(173);
   const [showMarkers, setShowMarkers] = useState(false);
   const [lampOn, setLampOn] = useState(true);
-  const [day, setDay] = useState(false);
+  const [mode, setMode] = useState<'otomatis' | 'pagi' | 'sore' | 'malam' | 'hujan'>('otomatis');
+  const [hour, setHour] = useState(() => new Date().getHours());
+  const playing = usePageActivity(active);
+  const reduced = useSystemMotion();
+  const effectiveMode = mode === 'otomatis' ? localAmbience(hour) : mode;
+  const background = ambience.assets[effectiveMode][lampOn ? 'on' : 'off'].replace('assets/', '/assets/v2/');
+  const [pose, setPose] = useState('idle');
   const [dialog, setDialog] = useState<RoomObject | null>(null);
   const [moving, setMoving] = useState(false);
   const [visited, setVisited] = useState<ObjectId[]>([]);
   const timer = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!playing) { if (timer.current !== null) clearTimeout(timer.current); setMoving(false); return; }
+    setHour(new Date().getHours());
+    const clock = window.setInterval(() => setHour(new Date().getHours()), 60_000);
+    return () => clearInterval(clock);
+  }, [playing]);
+  useEffect(() => {
+    if (!playing || reduced) { setPose('idle'); return; }
+    let frame = 0;
+    const poses = moving ? ['walk-01', 'walk-02', 'walk-03', 'walk-02'] : ['idle', 'idle', 'idle', 'idle', 'blink'];
+    const animation = window.setInterval(() => { frame++; setPose(poses[frame % poses.length]); }, moving ? 120 : 800);
+    return () => clearInterval(animation);
+  }, [playing, reduced, moving]);
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
   useEffect(() => {
     if (!dialog) return;
@@ -43,25 +63,26 @@ export default function AdventureRoom({ open }: { open: (id: AppId) => void }) {
     const finish = () => {
       setMoving(false);
       if (item.id === 'lamp') setLampOn(current => !current);
-      else if (item.id === 'window') setDay(current => !current);
+      else if (item.id === 'window') setMode(current => current === 'pagi' ? 'sore' : current === 'sore' ? 'malam' : current === 'malam' ? 'hujan' : 'pagi');
       else if (item.id === 'character' || item.id === 'dumbbell') setDialog(item);
       else if (item.app) open(item.app);
     };
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || item.id === 'character') { setCharacterX(item.x); finish(); return; }
     setMoving(true);
     setCharacterX(Math.max(18, Math.min(380, item.x)));
     timer.current = window.setTimeout(finish, 380);
   }
 
-  return <div className="adventure">
-    <div className="room-heading"><strong>01 / RUANG DEVELOPER</strong><span>{day ? 'Mode siang' : 'Mode malam'} · Lampu {lampOn ? 'menyala' : 'mati'} · {visited.length}/10 objek</span></div>
-    <div className="room-scene" style={{ '--room-brightness': lampOn ? (day ? '1.25' : '1') : (day ? '.9' : '.62') } as CSSProperties}>
-      <img className="scene-image" src="/assets/scene/ruang-developer.svg" alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
-      <div className={`window-sky${day ? ' day' : ''}`} aria-hidden="true" />
-      <img className={`room-character${moving ? ' moving' : ''}`} src="/assets/scene/karakter-idle.svg" alt="" aria-hidden="true" style={{ left: `${characterX / 400 * 100}%` }} />
+  return <div className={`adventure living-room${!playing || reduced ? ' scene-paused' : ''}`}>
+    <div className="room-heading"><strong>01 / RUANG DEVELOPER</strong><span>Mode {effectiveMode} · Lampu {lampOn ? 'menyala' : 'mati'} · {visited.length}/10 objek</span></div>
+    <div className="ambience-controls"><label>Suasana <select aria-label="Suasana" value={mode} onChange={event => setMode(event.target.value as typeof mode)}>{['otomatis','pagi','sore','malam','hujan'].map(value => <option key={value} value={value}>{value}</option>)}</select></label><small>Otomatis mengikuti waktu perangkat.</small></div>
+    <div className="room-scene">
+      <img className="scene-image" src={background} alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
+      {effectiveMode === 'hujan' && <div className="rain-overlay" aria-hidden="true" />}
+      <img className="environment-overlay monitor-overlay" src="/assets/v2/effects/monitor-glow.png" alt="" />
+      <img className="room-character" src={`/assets/v2/characters/${pose}.png`} alt="" aria-hidden="true" style={{ left: `${characterX / 400 * 100}%` }} />
       {objects.map(item => <button key={item.id} className={`hotspot hotspot-${item.id}${showMarkers ? ' markers-on' : ''}`}
-        style={{ left: `${item.x / 400 * 100}%`, top: `${item.y / 206 * 100}%` }}
+        style={{ left: `${(item.id === 'character' ? characterX : item.x) / 400 * 100}%`, top: `${item.y / 206 * 100}%` }}
         aria-label={`Interaksi: ${item.label}`} title={item.label} onClick={() => interact(item)}><span>{showMarkers ? objects.indexOf(item) + 1 : item.label}</span></button>)}
       {dialog && <div className="character-dialog" role="dialog" aria-label={`Dialog ${dialog.label}`} ref={dialogRef}>
         <img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" />
@@ -74,6 +95,6 @@ export default function AdventureRoom({ open }: { open: (id: AppId) => void }) {
     <div className="mobile-room-intro"><strong>DIMAS</strong><h2>Mau melihat apa?</h2><p>Ketuk objek atau gunakan daftar di bawah.</p></div>
     <div className="room-footer"><div><strong>PETUNJUK</strong><p>Klik objek atau gunakan daftar di bawah. Karakter akan mendekati objek.</p></div><div className="room-footer-actions"><button className="retro-button" onClick={() => setShowMarkers(!showMarkers)} aria-pressed={showMarkers}>{showMarkers ? 'Sembunyikan objek' : 'Tampilkan objek'}</button><button className="retro-button" onClick={() => open('help')}>Bantuan</button></div></div>
     <div className="object-navigation"><h2>AKSES CEPAT / OBJEK</h2><div>{objects.map(item => <button key={item.id} onClick={() => interact(item)}>{item.label}</button>)}</div></div>
-    <p className="sr-only" role="status">{day ? 'Siang' : 'Malam'}, lampu {lampOn ? 'menyala' : 'mati'}.</p>
+    <p className="sr-only" role="status">{effectiveMode}, lampu {lampOn ? 'menyala' : 'mati'}.</p>
   </div>;
 }

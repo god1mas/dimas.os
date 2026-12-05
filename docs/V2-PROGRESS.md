@@ -22,3 +22,6 @@ E06 → AdventureRoom/suasana; E16–E20 → WorldMap dan scene Bawean/UNESA; E0
 Gunakan window manager App, explorer dan data proyek existing. Tambahkan registri aplikasi dan lazy import, context untuk preferensi/progres terversi, satu pengelola audio, adapter data scene/dialog kit, serta aplikasi terminal, misi, reward, pengaturan, musik, arkade, skill tree, rekruter, dan catatan. Hanya aset runtime terpakai yang disalin. Scope dan urutan: X01 suasana; X02 dunia; X03 dialog/rahasia; X04 reward; X05 terminal; X06 personalisasi/audio; X07 arkade; X08 portofolio; X09 regresi; X10 polish/RC.
 
 Setiap fase: typecheck, build, pemeriksaan perilaku relevan, PASS, commit, push. QA akhir pada 1440×900, 1366×768, 390×844, 360×800. Gunakan Chromium lokal yang tersedia; tanpa download browser/dependensi tambahan.
+
+## X01 — PASS
+Dynamic living room: empat mode, waktu lokal otomatis, lampu on/off, hujan, sprite idle/jalan, dan aktivitas scene berhenti saat jendela/tab tidak aktif. Typecheck/build serta scripts/qa-browser.cjs X01 PASS (1440×900, 390×844). Selector QA dan label Suasana diperbaiki sebelum PASS. Screenshot .qa/v2/X01-*.png.
