@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.source/
+*.tsbuildinfo
+.qa/
+.env
+.env.*
+!.env.example
+*.log
+.cache/
+.vite/
+coverage/
+.codex/
+.agents/
+.aws/
+*.pem
+*.key
