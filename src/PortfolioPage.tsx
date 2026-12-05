@@ -1,10 +1,11 @@
+import { profile } from './data/profile';
 import type { AppId } from './App';
 import PortfolioSidebar from './PortfolioSidebar';
 
 type PageId = 'about' | 'skills' | 'journey' | 'achievements' | 'contact';
-const github = 'https://github.com/god1mas';
-const email = 'dimasabdussyukur@gmail.com';
-const linkedin = 'https://www.linkedin.com/in/dimas-abdus-syukur-b14720316/';
+const github = profile.github;
+const email = profile.email;
+const linkedin = profile.linkedin;
 
 const headings: Record<PageId, { eyebrow: string; title: string; subtitle: string }> = {
   about: { eyebrow: 'PROFIL / 01', title: 'Tentang saya', subtitle: 'Kenali orang di balik layar DIMAS.OS.' },
@@ -19,7 +20,7 @@ export default function PortfolioPage({ id, open }: { id: PageId; open: (id: App
   return <div className="explorer portfolio-page">
     <PortfolioSidebar active={id} open={open} />
     <main className="explorer-main"><div className="explorer-heading"><small>{heading.eyebrow}</small><h1>{heading.title}</h1><p>{heading.subtitle}</p></div>
-      {id === 'about' && <div className="about-layout"><div className="about-portrait"><img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" /><strong>DIMAS ABDUS SYUKUR</strong><small>Potret ilustrasi</small></div><div className="about-copy"><h2>Halo, saya Dimas!</h2><p>Saya berasal dari Pulau Bawean, Gresik, dan sedang menempuh semester 5 S1 Teknik Informatika di Universitas Negeri Surabaya.</p><p>Arsip proyek publik saya mencakup aplikasi web, mobile, IoT, data, dan pengolahan citra.</p><div className="button-row"><button className="retro-button" onClick={() => open('projects')}>Lihat proyek →</button><button className="retro-button" onClick={() => open('cv')}>Status CV</button></div></div></div>}
+      {id === 'about' && <div className="about-layout"><div className="about-portrait"><img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" /><strong>DIMAS ABDUS SYUKUR</strong><small>Potret ilustrasi</small></div><div className="about-copy"><h2>Halo, saya Dimas!</h2><p>{profile.introduction}</p><p>Arsip proyek publik saya mencakup aplikasi web, mobile, IoT, data, dan pengolahan citra.</p><div className="button-row"><button className="retro-button" onClick={() => open('projects')}>Lihat proyek →</button><button className="retro-button" onClick={() => open('cv')}>Status CV</button></div></div></div>}
       {id === 'skills' && <><div className="info-card-grid skills-grid"><div><small>01 / WEB</small><h2>Pengembangan web</h2><p>React, Next.js, TypeScript, HTML, CSS</p></div><div><small>02 / SERVER</small><h2>Backend & penyimpanan</h2><p>Flask, FastAPI, SQLite, MongoDB</p></div><div><small>03 / MOBILE & IOT</small><h2>Mobile & perangkat</h2><p>Flutter, Dart, MQTT, ESP32 simulasi</p></div><div><small>04 / DATA</small><h2>Data & AI</h2><p>Python, Apache Spark, HDFS, Scikit-learn, SHAP, LIME</p></div></div><p className="content-note">Daftar ini berdasarkan stack README proyek, tanpa tingkat kemahiran atau persentase penguasaan.</p></>}
       {id === 'journey' && <div className="timeline">
         <div><small>PERJALANAN</small><h2>Pulau Bawean, Gresik</h2><p>Perjalanan singkat saya di Pulau Bawean.</p></div>

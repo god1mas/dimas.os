@@ -1,0 +1,13 @@
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+fs.mkdirSync('.qa/model', { recursive: true });
+fs.writeFileSync('.qa/model/package.json', '{"type":"commonjs"}');
+const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'src/core/store.ts', 'src/games/models.ts', 'src/hooks/environment.ts', '--outDir', '.qa/model', '--module', 'commonjs', '--target', 'es2022', '--esModuleInterop', '--resolveJsonModule', '--skipLibCheck', '--strict'], { stdio: 'inherit' });
+if (compile.status !== 0) process.exit(compile.status || 1);
+require('./qa-models.cjs');
+const assert = require('node:assert/strict');
+const { localAmbience } = require('../.qa/model/hooks/environment.js');
+for (const [hour, expected] of [[0,'malam'],[5,'malam'],[6,'pagi'],[14,'pagi'],[15,'sore'],[17,'sore'],[18,'malam'],[23,'malam']]) assert.equal(localAmbience(hour), expected);
+const dialogues = require('../src/data/v2/dialogues.json');
+for (const node of Object.values(dialogues.nodes)) for (const choice of node.choices) if (choice.next) assert.ok(dialogues.nodes[choice.next], 'Dialogue destination exists');
+console.log('PASS: local-time boundaries and dialogue destinations');

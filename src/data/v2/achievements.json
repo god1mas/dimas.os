@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ach-kenalan",
+    "title": "Teman Baru",
+    "description": "Buka profil atau dialog Dimas.",
+    "missionId": "kenalan",
+    "icon": "assets/icons/dialog.svg"
+  },
+  {
+    "id": "ach-proyek",
+    "title": "Kurator Proyek",
+    "description": "Buka tiga detail proyek berbeda.",
+    "missionId": "proyek",
+    "icon": "assets/icons/piala-pengunjung.svg"
+  },
+  {
+    "id": "ach-ruang",
+    "title": "Penjelajah Ruang",
+    "description": "Interaksi dengan lima objek berbeda.",
+    "missionId": "ruang",
+    "icon": "assets/icons/misi.svg"
+  },
+  {
+    "id": "ach-dunia",
+    "title": "Penjelajah Dunia",
+    "description": "Kunjungi ketiga lokasi berbeda.",
+    "missionId": "dunia",
+    "icon": "assets/icons/peta.svg"
+  },
+  {
+    "id": "ach-terminal",
+    "title": "Operator Terminal",
+    "description": "Jalankan perintah bantuan yang valid.",
+    "missionId": "terminal",
+    "icon": "assets/icons/terminal.svg"
+  },
+  {
+    "id": "ach-rahasia",
+    "title": "Detektif Rahasia",
+    "description": "Temukan satu rahasia.",
+    "missionId": "rahasia",
+    "icon": "assets/icons/rahasia.svg"
+  },
+  {
+    "id": "ach-game",
+    "title": "Pemain Retro",
+    "description": "Selesaikan satu sesi mini game.",
+    "missionId": "game",
+    "icon": "assets/icons/mini-game.svg"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "timeBands": [
+    {
+      "mode": "pagi",
+      "startHour": 6,
+      "endHour": 15
+    },
+    {
+      "mode": "sore",
+      "startHour": 15,
+      "endHour": 18
+    },
+    {
+      "mode": "malam",
+      "startHour": 18,
+      "endHour": 6
+    }
+  ],
+  "assets": {
+    "pagi": {
+      "on": "assets/scenes/developer/room-pagi.png",
+      "off": "assets/scenes/developer/room-pagi-lamp-off.png"
+    },
+    "sore": {
+      "on": "assets/scenes/developer/room-sore.png",
+      "off": "assets/scenes/developer/room-sore-lamp-off.png"
+    },
+    "malam": {
+      "on": "assets/scenes/developer/room-reference-night.png",
+      "off": "assets/scenes/developer/room-night-lamp-off.png"
+    },
+    "hujan": {
+      "on": "assets/scenes/developer/room-hujan.png",
+      "off": "assets/scenes/developer/room-hujan-lamp-off.png"
+    }
+  },
+  "overlays": {
+    "rain": [
+      "assets/effects/rain-01.png",
+      "assets/effects/rain-02.png",
+      "assets/effects/rain-03.png"
+    ],
+    "monitor": [
+      "assets/effects/monitor-glow.png"
+    ],
+    "stars": [
+      "assets/effects/night-stars.png"
+    ]
+  },
+  "note": "Automatic uses device local hour; rain manually selected, not real weather. Disable animation under reduced motion. Do not overlay the lamp twice; reference PNG includes the on/off state."
+}

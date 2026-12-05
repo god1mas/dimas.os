@@ -1,0 +1,84 @@
+{
+  "prompt": "C:\\DIMAS.OS>",
+  "commands": [
+    {
+      "name": "bantuan",
+      "aliases": [
+        "help"
+      ],
+      "description": "Daftar perintah",
+      "action": "print:help"
+    },
+    {
+      "name": "profil",
+      "aliases": [],
+      "description": "Buka Tentang Saya",
+      "action": "app:about"
+    },
+    {
+      "name": "proyek",
+      "aliases": [],
+      "description": "Buka Proyek Saya",
+      "action": "app:projects"
+    },
+    {
+      "name": "keahlian",
+      "aliases": [],
+      "description": "Buka Keahlian",
+      "action": "app:skills"
+    },
+    {
+      "name": "perjalanan",
+      "aliases": [],
+      "description": "Buka Perjalanan",
+      "action": "app:journey"
+    },
+    {
+      "name": "kontak",
+      "aliases": [],
+      "description": "Buka Kontak",
+      "action": "app:contact"
+    },
+    {
+      "name": "github",
+      "aliases": [],
+      "description": "Tampilkan tautan GitHub publik",
+      "action": "print:github"
+    },
+    {
+      "name": "peta",
+      "aliases": [],
+      "description": "Buka Peta Dunia",
+      "action": "app:world-map"
+    },
+    {
+      "name": "misi",
+      "aliases": [],
+      "description": "Buka Misi",
+      "action": "app:missions"
+    },
+    {
+      "name": "rahasia",
+      "aliases": [],
+      "description": "Temukan pesan rahasia",
+      "action": "event:secret:found"
+    },
+    {
+      "name": "bersihkan",
+      "aliases": [
+        "clear",
+        "cls"
+      ],
+      "description": "Bersihkan riwayat",
+      "action": "clear"
+    },
+    {
+      "name": "keluar",
+      "aliases": [],
+      "description": "Tutup terminal",
+      "action": "close"
+    }
+  ],
+  "unknownMessage": "Perintah tidak dikenali. Ketik bantuan.",
+  "security": "Whitelist only. No eval, shell, exec, arbitrary URLs, network calls or HTML injection."
+}

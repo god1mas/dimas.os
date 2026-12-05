@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import type { AppId } from './App';
+import ambience from './data/v2/ambience.json';
+import Dialogue from './world/Dialogue';
+import { useOS } from './core/OSContext';
+import { emit } from './core/events';
+import secrets from './data/v2/easter-eggs.json';
+import { localAmbience, usePageActivity } from './hooks/environment';
 
 type ObjectId = 'computer' | 'books' | 'map' | 'certificate' | 'notes' | 'lamp' | 'window' | 'dumbbell' | 'phone' | 'character';
 type RoomObject = { id: ObjectId; label: string; x: number; y: number; description: string; app?: AppId };
 const objects: RoomObject[] = [
   { id: 'computer', label: 'Komputer', x: 167, y: 91, description: 'Di komputer ini kamu bisa membuka arsip proyek.', app: 'projects' },
-  { id: 'books', label: 'Rak buku', x: 342, y: 65, description: 'Rak ini menyimpan kelompok keahlian yang saya pelajari.', app: 'skills' },
-  { id: 'map', label: 'Peta Bawean', x: 157, y: 43, description: 'Peta ini membuka catatan perjalanan.', app: 'journey' },
+  { id: 'books', label: 'Rak buku', x: 342, y: 65, description: 'Rak ini menyimpan kelompok keahlian yang saya pelajari.', app: 'skill-tree' },
+  { id: 'map', label: 'Peta Bawean', x: 157, y: 43, description: 'Pilih lokasi yang ingin dijelajahi.', app: 'world-map' },
   { id: 'certificate', label: 'Sertifikat', x: 220, y: 41, description: 'Dokumen pencapaian akan ditampilkan ketika berkas aslinya tersedia.', app: 'achievements' },
-  { id: 'notes', label: 'Papan catatan', x: 274, y: 46, description: 'Catatan proyek terhubung ke arsip karya.', app: 'projects' },
+  { id: 'notes', label: 'Papan catatan', x: 274, y: 46, description: 'Catatan belajar dan pengembangan proyek.', app: 'journal' },
   { id: 'lamp', label: 'Lampu', x: 268, y: 86, description: 'Nyalakan atau matikan lampu meja.' },
   { id: 'window', label: 'Jendela', x: 64, y: 62, description: 'Ubah suasana di luar jendela.' },
   { id: 'dumbbell', label: 'Dumbbell', x: 340, y: 181, description: 'Sesekali saya beristirahat dan bergerak setelah lama di depan layar.' },
@@ -17,63 +22,80 @@ const objects: RoomObject[] = [
   { id: 'character', label: 'Karakter Dimas', x: 176, y: 160, description: 'Halo! Selamat datang di ruang kerjaku.' },
 ];
 
-export default function AdventureRoom({ open }: { open: (id: AppId) => void }) {
+export default function AdventureRoom({ open, active = true }: { open: (id: AppId) => void; active?: boolean }) {
+  const { discover, state, setPreferences, reduced } = useOS();
+  const lampCount = useRef(0);
+  const trigger = useRef<HTMLElement | null>(null);
+  const [exercise, setExercise] = useState(false);
+  const [stars, setStars] = useState(false);
   const [characterX, setCharacterX] = useState(173);
   const [showMarkers, setShowMarkers] = useState(false);
-  const [lampOn, setLampOn] = useState(true);
-  const [day, setDay] = useState(false);
+  const lampOn = state.preferences.lampOn;
+  const mode = state.preferences.ambience;
+  const [hour, setHour] = useState(() => new Date().getHours());
+  const playing = usePageActivity(active);
+
+  const effectiveMode = mode === 'otomatis' ? localAmbience(hour) : mode;
+  const background = ambience.assets[effectiveMode][lampOn ? 'on' : 'off'].replace('assets/', '/assets/v2/');
+  const [pose, setPose] = useState('idle');
   const [dialog, setDialog] = useState<RoomObject | null>(null);
   const [moving, setMoving] = useState(false);
   const [visited, setVisited] = useState<ObjectId[]>([]);
   const timer = useRef<number | null>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
+  const closeDialog = () => { setDialog(null); trigger.current?.focus(); };
+  useEffect(() => { if (!exercise) return; const timer = window.setTimeout(() => setExercise(false), 2400); return () => clearTimeout(timer); }, [exercise]);
+  useEffect(() => { if (!stars) return; const timer = window.setTimeout(() => setStars(false), 2800); return () => clearTimeout(timer); }, [stars]);
   useEffect(() => {
-    if (!dialog) return;
-    dialogRef.current?.querySelector('button')?.focus();
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setDialog(null); };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [dialog]);
-
+    if (!playing) { if (timer.current !== null) clearTimeout(timer.current); setMoving(false); return; }
+    setHour(new Date().getHours());
+    const clock = window.setInterval(() => setHour(new Date().getHours()), 60_000);
+    return () => clearInterval(clock);
+  }, [playing]);
+  useEffect(() => {
+    if (!playing || reduced) { setPose('idle'); return; }
+    let frame = 0;
+    const poses = exercise ? ['exercise-01', 'exercise-02'] : moving ? ['walk-01', 'walk-02', 'walk-03', 'walk-02'] : ['idle', 'idle', 'idle', 'idle', 'blink'];
+    const animation = window.setInterval(() => { frame++; setPose(poses[frame % poses.length]); }, moving ? 120 : 800);
+    return () => clearInterval(animation);
+  }, [playing, reduced, moving, exercise]);
+  useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
   function interact(item: RoomObject) {
+    emit('hotspot:developer', item.id);
+    trigger.current = document.activeElement as HTMLElement;
     if (timer.current !== null) window.clearTimeout(timer.current);
     setDialog(null);
     setVisited(current => current.includes(item.id) ? current : [...current, item.id]);
     const finish = () => {
       setMoving(false);
-      if (item.id === 'lamp') setLampOn(current => !current);
-      else if (item.id === 'window') setDay(current => !current);
-      else if (item.id === 'character' || item.id === 'dumbbell') setDialog(item);
+      if (item.id === 'lamp') { setPreferences({ lampOn: !lampOn }); lampCount.current++; if (lampCount.current === 5) { discover('lamp-ritual', secrets[0].reward); setStars(true); } }
+      else if (item.id === 'window') setPreferences({ ambience: mode === 'pagi' ? 'sore' : mode === 'sore' ? 'malam' : mode === 'malam' ? 'hujan' : 'pagi' });
+      else if (item.id === 'character' || item.id === 'dumbbell') { setDialog(item); if (item.id === 'character') emit('profile:viewed', 'profile'); }
       else if (item.app) open(item.app);
     };
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || item.id === 'character') { setCharacterX(item.x); finish(); return; }
     setMoving(true);
     setCharacterX(Math.max(18, Math.min(380, item.x)));
     timer.current = window.setTimeout(finish, 380);
   }
 
-  return <div className="adventure">
-    <div className="room-heading"><strong>01 / RUANG DEVELOPER</strong><span>{day ? 'Mode siang' : 'Mode malam'} · Lampu {lampOn ? 'menyala' : 'mati'} · {visited.length}/10 objek</span></div>
-    <div className="room-scene" style={{ '--room-brightness': lampOn ? (day ? '1.25' : '1') : (day ? '.9' : '.62') } as CSSProperties}>
-      <img className="scene-image" src="/assets/scene/ruang-developer.svg" alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
-      <div className={`window-sky${day ? ' day' : ''}`} aria-hidden="true" />
-      <img className={`room-character${moving ? ' moving' : ''}`} src="/assets/scene/karakter-idle.svg" alt="" aria-hidden="true" style={{ left: `${characterX / 400 * 100}%` }} />
+  return <div className={`adventure living-room${!playing || reduced ? ' scene-paused' : ''}`}>
+    <div className="room-heading"><strong>01 / RUANG DEVELOPER</strong><span>Mode {effectiveMode} · Lampu {lampOn ? 'menyala' : 'mati'} · {visited.length}/10 objek</span></div>
+    <div className="ambience-controls"><label>Suasana <select aria-label="Suasana" value={mode} onChange={event => setPreferences({ ambience: event.target.value as typeof mode })}>{['otomatis','pagi','sore','malam','hujan'].map(value => <option key={value} value={value}>{value}</option>)}</select></label><small>Otomatis mengikuti waktu perangkat.</small></div>
+    <div className="room-scene">
+      <img className="scene-image" src={background} alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
+      {effectiveMode === 'hujan' && <div className="rain-overlay" aria-hidden="true" />}
+      <img className="environment-overlay monitor-overlay" src="/assets/v2/effects/monitor-glow.png" alt="" />
+      {stars && <img className="environment-overlay" src="/assets/v2/effects/night-stars.png" alt="" />}
+      <img className="room-character" src={`/assets/v2/characters/${pose}.png`} alt="" aria-hidden="true" style={{ left: `${characterX / 400 * 100}%` }} />
       {objects.map(item => <button key={item.id} className={`hotspot hotspot-${item.id}${showMarkers ? ' markers-on' : ''}`}
-        style={{ left: `${item.x / 400 * 100}%`, top: `${item.y / 206 * 100}%` }}
+        style={{ left: `${(item.id === 'character' ? characterX : item.x) / 400 * 100}%`, top: `${item.y / 206 * 100}%` }}
         aria-label={`Interaksi: ${item.label}`} title={item.label} onClick={() => interact(item)}><span>{showMarkers ? objects.indexOf(item) + 1 : item.label}</span></button>)}
-      {dialog && <div className="character-dialog" role="dialog" aria-label={`Dialog ${dialog.label}`} ref={dialogRef}>
-        <img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" />
-        <div><strong>{dialog.id === 'character' ? 'DIMAS' : dialog.label.toUpperCase()}</strong><h2>{dialog.id === 'character' ? 'Halo! Selamat datang di ruang kerjaku.' : dialog.description}</h2>
-          {dialog.id === 'character' && <p>Di sini aku belajar, membuat proyek, dan mencoba ide baru.</p>}
-          <div className="dialog-actions">{dialog.id === 'character' && <><button className="retro-button" onClick={() => { setDialog(null); open('projects'); }}>Lihat proyekku</button><button className="retro-button" onClick={() => { setDialog(null); open('about'); }}>Kenalan lebih dekat</button></>}<button className="retro-button" onClick={() => setDialog(null)}>Tutup</button></div>
-        </div>
-      </div>}
+
     </div>
+    {dialog && playing && <Dialogue key={dialog.id} start={dialog.id === 'character' ? 'root' : 'hobby'} close={closeDialog} open={open} exercise={() => { setExercise(true); discover('exercise', 'Saatnya latihan! Rahasia gerakan ditemukan.'); }} />}
     <div className="mobile-room-intro"><strong>DIMAS</strong><h2>Mau melihat apa?</h2><p>Ketuk objek atau gunakan daftar di bawah.</p></div>
     <div className="room-footer"><div><strong>PETUNJUK</strong><p>Klik objek atau gunakan daftar di bawah. Karakter akan mendekati objek.</p></div><div className="room-footer-actions"><button className="retro-button" onClick={() => setShowMarkers(!showMarkers)} aria-pressed={showMarkers}>{showMarkers ? 'Sembunyikan objek' : 'Tampilkan objek'}</button><button className="retro-button" onClick={() => open('help')}>Bantuan</button></div></div>
     <div className="object-navigation"><h2>AKSES CEPAT / OBJEK</h2><div>{objects.map(item => <button key={item.id} onClick={() => interact(item)}>{item.label}</button>)}</div></div>
-    <p className="sr-only" role="status">{day ? 'Siang' : 'Malam'}, lampu {lampOn ? 'menyala' : 'mati'}.</p>
+    <p className="sr-only" role="status">{effectiveMode}, lampu {lampOn ? 'menyala' : 'mati'}.</p>
   </div>;
 }

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "lamp-ritual",
+    "trigger": {
+      "type": "lamp-toggle-count",
+      "target": 5,
+      "withinSession": true
+    },
+    "reward": "Rahasia lampu terbuka!",
+    "effect": "stars",
+    "maxAwards": 1
+  },
+  {
+    "id": "terminal-secret",
+    "trigger": {
+      "type": "terminal-command",
+      "value": "rahasia"
+    },
+    "reward": "Kamu menemukan pesan tersembunyi.",
+    "effect": "toast",
+    "maxAwards": 1
+  },
+  {
+    "id": "exercise",
+    "trigger": {
+      "type": "dialog-choice",
+      "value": "effect:exercise"
+    },
+    "reward": "Saatnya latihan!",
+    "effect": "exercise",
+    "maxAwards": 1
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kenalan",
+    "title": "Kenalan dengan Dimas",
+    "description": "Buka profil atau dialog Dimas.",
+    "event": "profile:viewed",
+    "target": 1,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-kenalan"
+  },
+  {
+    "id": "proyek",
+    "title": "Temukan tiga proyek",
+    "description": "Buka tiga detail proyek berbeda.",
+    "event": "project:viewed",
+    "target": 3,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-proyek"
+  },
+  {
+    "id": "ruang",
+    "title": "Jelajahi Ruang Developer",
+    "description": "Interaksi dengan lima objek berbeda.",
+    "event": "hotspot:developer",
+    "target": 5,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-ruang"
+  },
+  {
+    "id": "dunia",
+    "title": "Jelajahi tiga dunia",
+    "description": "Kunjungi ketiga lokasi berbeda.",
+    "event": "scene:entered",
+    "target": 3,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-dunia"
+  },
+  {
+    "id": "terminal",
+    "title": "Perintah pertama",
+    "description": "Jalankan perintah bantuan yang valid.",
+    "event": "terminal:help",
+    "target": 1,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-terminal"
+  },
+  {
+    "id": "rahasia",
+    "title": "Temukan kejutan",
+    "description": "Temukan satu rahasia.",
+    "event": "secret:found",
+    "target": 1,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-rahasia"
+  },
+  {
+    "id": "game",
+    "title": "Bermain sejenak",
+    "description": "Selesaikan satu sesi mini game.",
+    "event": "game:completed",
+    "target": 1,
+    "uniqueBy": "entityId",
+    "rewardAchievementId": "ach-game"
+  }
+]

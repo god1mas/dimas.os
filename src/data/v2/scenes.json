@@ -1,0 +1,323 @@
+{
+  "coordinateSystem": "logical scene, normalized at runtime; character hotspot dynamic; clip to current viewport; review actual MVP geometry before use",
+  "scenes": [
+    {
+      "id": "developer",
+      "name": "Ruang Developer",
+      "background": "assets/scenes/developer/room-reference-night.png",
+      "logicalSize": [
+        400,
+        206
+      ],
+      "spawn": [
+        174,
+        181
+      ],
+      "walkBounds": [
+        18,
+        169,
+        364,
+        31
+      ],
+      "hotspots": [
+        {
+          "id": "computer",
+          "label": "Komputer",
+          "rect": [
+            138,
+            75,
+            62,
+            40
+          ],
+          "approach": [
+            165,
+            177
+          ],
+          "action": "app:projects"
+        },
+        {
+          "id": "books",
+          "label": "Rak buku",
+          "rect": [
+            313,
+            18,
+            65,
+            127
+          ],
+          "approach": [
+            340,
+            180
+          ],
+          "action": "app:skills"
+        },
+        {
+          "id": "map",
+          "label": "Peta Bawean",
+          "rect": [
+            122,
+            23,
+            72,
+            49
+          ],
+          "approach": [
+            155,
+            180
+          ],
+          "action": "app:world-map"
+        },
+        {
+          "id": "certificate",
+          "label": "Sertifikat",
+          "rect": [
+            207,
+            23,
+            31,
+            41
+          ],
+          "approach": [
+            220,
+            180
+          ],
+          "action": "app:achievements-owner"
+        },
+        {
+          "id": "notes",
+          "label": "Papan catatan",
+          "rect": [
+            247,
+            25,
+            55,
+            45
+          ],
+          "approach": [
+            271,
+            180
+          ],
+          "action": "app:journal"
+        },
+        {
+          "id": "lamp",
+          "label": "Lampu",
+          "rect": [
+            241,
+            76,
+            38,
+            47
+          ],
+          "approach": [
+            260,
+            180
+          ],
+          "action": "toggle:lamp"
+        },
+        {
+          "id": "window",
+          "label": "Jendela",
+          "rect": [
+            17,
+            19,
+            94,
+            97
+          ],
+          "approach": [
+            68,
+            180
+          ],
+          "action": "cycle:weather"
+        },
+        {
+          "id": "dumbbell",
+          "label": "Dumbbell",
+          "rect": [
+            318,
+            171,
+            46,
+            18
+          ],
+          "approach": [
+            305,
+            194
+          ],
+          "action": "dialog:hobby"
+        },
+        {
+          "id": "phone",
+          "label": "Ponsel",
+          "rect": [
+            230,
+            125,
+            22,
+            12
+          ],
+          "approach": [
+            235,
+            179
+          ],
+          "action": "app:contact"
+        },
+        {
+          "id": "character",
+          "label": "Dimas",
+          "rect": [
+            155,
+            139,
+            35,
+            45
+          ],
+          "approach": [
+            175,
+            181
+          ],
+          "action": "dialog:root"
+        }
+      ]
+    },
+    {
+      "id": "bawean",
+      "name": "Pesisir Bawean",
+      "background": "assets/scenes/bawean/coast.png",
+      "logicalSize": [
+        400,
+        206
+      ],
+      "spawn": [
+        171,
+        190
+      ],
+      "walkBounds": [
+        14,
+        179,
+        372,
+        20
+      ],
+      "hotspots": [
+        {
+          "id": "boat",
+          "label": "Perahu",
+          "rect": [
+            99,
+            105,
+            67,
+            40
+          ],
+          "approach": [
+            131,
+            182
+          ],
+          "action": "dialog:bawean-boat"
+        },
+        {
+          "id": "house",
+          "label": "Rumah pesisir",
+          "rect": [
+            270,
+            75,
+            68,
+            69
+          ],
+          "approach": [
+            298,
+            183
+          ],
+          "action": "dialog:bawean-home"
+        },
+        {
+          "id": "sign",
+          "label": "Papan petunjuk",
+          "rect": [
+            182,
+            138,
+            45,
+            38
+          ],
+          "approach": [
+            200,
+            189
+          ],
+          "action": "dialog:bawean-sign"
+        },
+        {
+          "id": "bench",
+          "label": "Bangku",
+          "rect": [
+            312,
+            155,
+            34,
+            23
+          ],
+          "approach": [
+            328,
+            188
+          ],
+          "action": "dialog:bawean-bench"
+        }
+      ]
+    },
+    {
+      "id": "unesa",
+      "name": "Kampus UNESA",
+      "background": "assets/scenes/unesa/campus.png",
+      "logicalSize": [
+        400,
+        206
+      ],
+      "spawn": [
+        195,
+        190
+      ],
+      "walkBounds": [
+        70,
+        178,
+        260,
+        21
+      ],
+      "hotspots": [
+        {
+          "id": "campus",
+          "label": "Gedung kampus",
+          "rect": [
+            73,
+            36,
+            254,
+            108
+          ],
+          "approach": [
+            197,
+            180
+          ],
+          "action": "dialog:unesa-campus"
+        },
+        {
+          "id": "board",
+          "label": "Papan kegiatan",
+          "rect": [
+            281,
+            134,
+            48,
+            35
+          ],
+          "approach": [
+            305,
+            185
+          ],
+          "action": "dialog:unesa-board"
+        },
+        {
+          "id": "bench",
+          "label": "Bangku kampus",
+          "rect": [
+            62,
+            154,
+            44,
+            20
+          ],
+          "approach": [
+            96,
+            185
+          ],
+          "action": "dialog:unesa-bench"
+        }
+      ]
+    }
+  ]
+}

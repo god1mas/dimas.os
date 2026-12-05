@@ -1,13 +1,16 @@
 {
   "name": "dimas-os",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/test.cjs && node scripts/test-window.cjs",
+    "test:browser": "node scripts/qa-browser.cjs X09 && node scripts/qa-regression.cjs && node scripts/qa-error.cjs",
+    "test:window": "node scripts/qa-window-manager.cjs"
   },
   "dependencies": {
     "react": "^19.2.0",

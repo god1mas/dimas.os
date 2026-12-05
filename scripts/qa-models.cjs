@@ -1,0 +1,37 @@
+const assert = require('node:assert/strict');
+const { parseState, applyEvent, emptyState } = require('../.qa/model/core/store.js');
+assert.deepEqual(parseState('{broken'), emptyState());
+assert.deepEqual(parseState('{"version":1}'), emptyState());
+let state = emptyState();
+for (let i = 0; i < 10; i++) state = applyEvent(state, { type: 'project:viewed', entityId: 'ecohome' });
+assert.equal(state.events['project:viewed'].length, 1);
+assert.equal(state.achievements.length, 0);
+for (const entityId of ['kelasku', 'basketinsight']) state = applyEvent(state, { type: 'project:viewed', entityId });
+assert.deepEqual(state.achievements, ['ach-proyek']);
+assert.deepEqual(parseState(JSON.stringify(state)), state);
+const dirty = parseState(JSON.stringify({ version: 2, preferences: { volume: 9, theme: 'bad' }, events: { 'scene:entered': ['developer', 'fake', 'developer'], '__proto__': ['x'] }, achievements: ['fake'], highScores: { snake: -1, pong: '5' } }));
+assert.equal(dirty.preferences.volume, 1);
+assert.equal(dirty.preferences.theme, 'teal');
+assert.deepEqual(dirty.events['scene:entered'], ['developer']);
+assert.deepEqual(dirty.achievements, []);
+assert.equal(dirty.highScores.snake, 0);
+assert.equal(applyEvent(state, { type: 'unknown', entityId: 'fake' }), state);
+console.log('PASS: versioned storage, corruption fallback, validation, unique events, achievement thresholds');
+if (require('node:fs').existsSync(require('node:path').join(__dirname, '../.qa/model/games/models.js'))) {
+  const { newSnake, snakeStep, newPong, pongStep, tttResult } = require('../.qa/model/games/models.js');
+  let snake = newSnake();
+  assert.equal(snakeStep(snake, 'left').direction, 'right', 'No reverse');
+  for (let i = 0; i < 6; i++) snake = snakeStep(snake, 'right', () => 0);
+  assert.equal(snake.score, 10, 'Eat apple');
+  while (!snake.over) snake = snakeStep(snake, 'right');
+  assert.equal(snake.over, true, 'Wall collision');
+  assert.equal(snakeStep({ ...newSnake(), body: [{x:2,y:2},{x:2,y:3},{x:1,y:3},{x:1,y:2},{x:1,y:1}], direction:'up' }, 'left').over, true, 'Body collision');
+  const pong = pongStep({ ...newPong(), x:405, vx:175, y:5, computer:150, left:4 }, .03, 0);
+  assert.equal(pong.left, 5); assert.equal(pong.over, true, 'Pong ends at five');
+  const rebound = pongStep({ ...newPong(), x:28, y:125, vx:-175, player:100 }, .02, 0);
+  assert.ok(rebound.vx > 0, 'Paddle collision');
+  assert.equal(tttResult(['X','X','X','O','O',null,null,null,null]), 'X');
+  assert.equal(tttResult(['X','O','X','X','O','O','O','X','X']), 'seri');
+  assert.equal(tttResult(Array(9).fill(null)), null);
+  console.log('PASS: Snake food/collisions/reversal, Pong paddle/5-point finish, TTT win/draw');
+}

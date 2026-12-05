@@ -1,0 +1,192 @@
+{
+  "start": "root",
+  "nodes": {
+    "root": {
+      "speaker": "Dimas",
+      "text": "Halo! Selamat datang di dunia kecilku. Apa yang ingin kamu ketahui?",
+      "choices": [
+        {
+          "label": "Tentang saya",
+          "next": "about"
+        },
+        {
+          "label": "Proyek saya",
+          "next": "projects"
+        },
+        {
+          "label": "Perjalanan saya",
+          "next": "journey"
+        },
+        {
+          "label": "Hobi saya",
+          "next": "hobby"
+        },
+        {
+          "label": "Sampai nanti",
+          "next": null
+        }
+      ]
+    },
+    "about": {
+      "speaker": "Dimas",
+      "text": "Saya Dimas Abdus Syukur, mahasiswa S1 Teknik Informatika Universitas Negeri Surabaya. Saya berasal dari Pulau Bawean.",
+      "choices": [
+        {
+          "label": "Buka profil",
+          "next": null,
+          "action": "app:about"
+        },
+        {
+          "label": "Kembali",
+          "next": "root"
+        }
+      ]
+    },
+    "projects": {
+      "speaker": "Dimas",
+      "text": "Di komputer ini kamu bisa melihat proyek web, aplikasi, IoT, machine learning, dan Big Data saya.",
+      "choices": [
+        {
+          "label": "Buka proyek",
+          "next": null,
+          "action": "app:projects"
+        },
+        {
+          "label": "Kembali",
+          "next": "root"
+        }
+      ]
+    },
+    "journey": {
+      "speaker": "Dimas",
+      "text": "Perjalanan saya menghubungkan Bawean, kampus, dan dunia pengembangan perangkat lunak.",
+      "choices": [
+        {
+          "label": "Buka peta",
+          "next": null,
+          "action": "app:world-map"
+        },
+        {
+          "label": "Kembali",
+          "next": "root"
+        }
+      ]
+    },
+    "hobby": {
+      "speaker": "Dimas",
+      "text": "Selain coding, saya juga menyukai olahraga di gym.",
+      "choices": [
+        {
+          "label": "Lihat animasi latihan",
+          "next": null,
+          "action": "effect:exercise"
+        },
+        {
+          "label": "Kembali",
+          "next": "root"
+        }
+      ]
+    },
+    "bawean-boat": {
+      "speaker": "Dimas",
+      "text": "Perahu di sini menjadi simbol perjalanan dari pulau menuju dunia yang lebih luas.",
+      "choices": [
+        {
+          "label": "Jelajahi lagi",
+          "next": null
+        },
+        {
+          "label": "Peta dunia",
+          "next": null,
+          "action": "app:world-map"
+        }
+      ]
+    },
+    "bawean-home": {
+      "speaker": "Dimas",
+      "text": "Pulau Bawean adalah tempat asal saya. Ruangan ini adalah ilustrasi fiktif, bukan rumah asli saya.",
+      "choices": [
+        {
+          "label": "Lihat perjalanan",
+          "next": null,
+          "action": "app:journey"
+        },
+        {
+          "label": "Tutup",
+          "next": null
+        }
+      ]
+    },
+    "bawean-sign": {
+      "speaker": "Dimas",
+      "text": "Kamu sedang berada di Pesisir Bawean, salah satu lokasi dalam petualangan DIMAS.OS.",
+      "choices": [
+        {
+          "label": "Buka peta",
+          "next": null,
+          "action": "app:world-map"
+        },
+        {
+          "label": "Tutup",
+          "next": null
+        }
+      ]
+    },
+    "bawean-bench": {
+      "speaker": "Dimas",
+      "text": "Beristirahat sejenak. Tidak semua perjalanan harus terburu-buru.",
+      "choices": [
+        {
+          "label": "Lanjutkan",
+          "next": null
+        }
+      ]
+    },
+    "unesa-campus": {
+      "speaker": "Dimas",
+      "text": "Saya menempuh pendidikan S1 Teknik Informatika di Universitas Negeri Surabaya. Gedung ini adalah ilustrasi kampus, bukan representasi bangunan tertentu.",
+      "choices": [
+        {
+          "label": "Lihat pendidikan",
+          "next": null,
+          "action": "app:journey"
+        },
+        {
+          "label": "Tutup",
+          "next": null
+        }
+      ]
+    },
+    "unesa-board": {
+      "speaker": "Dimas",
+      "text": "Saya juga memiliki pengalaman sebagai asisten praktikum Pemrograman Dasar dan Struktur Data.",
+      "choices": [
+        {
+          "label": "Lihat pengalaman",
+          "next": null,
+          "action": "app:journey"
+        },
+        {
+          "label": "Tutup",
+          "next": null
+        }
+      ]
+    },
+    "unesa-bench": {
+      "speaker": "Dimas",
+      "text": "Belajar tidak hanya tentang kode, tetapi juga memahami bagaimana menyelesaikan masalah.",
+      "choices": [
+        {
+          "label": "Buka keahlian",
+          "next": null,
+          "action": "app:skills"
+        },
+        {
+          "label": "Tutup",
+          "next": null
+        }
+      ]
+    }
+  },
+  "review": "Draft teks kreatif; cek klaim pribadi sebelum publikasi. Jangan menyamarkan dialog fiktif sebagai kutipan nyata."
+}
