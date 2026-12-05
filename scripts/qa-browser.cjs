@@ -103,6 +103,31 @@ async function launchApp(page, name) {
         await page.getByRole('button', { name: 'Bisukan', exact: true }).click();
         assert.equal(await page.getByRole('button', { name: 'Aktifkan suara' }).getAttribute('aria-pressed'), 'true');
       }
+      if (Number(phase.slice(1)) >= 7) {
+        await launchApp(page, 'Arkade Retro');
+        await page.getByRole('button', { name: /Ular Pixel/ }).click();
+        await page.getByRole('button', { name: 'Mulai permainan', exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('.snake-board').dataset.head !== '6,7');
+        await page.getByRole('button', { name: 'Jeda', exact: true }).click();
+        const head = await page.locator('.snake-board').getAttribute('data-head');
+        await page.waitForTimeout(350);
+        assert.equal(await page.locator('.snake-board').getAttribute('data-head'), head);
+        await page.getByRole('button', { name: 'Kembali ke arkade', exact: false }).click();
+        await page.getByRole('button', { name: /Pong Retro/ }).click();
+        await page.getByRole('button', { name: 'Mulai permainan', exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('.pong-board').dataset.ball !== '200.0');
+        await launchApp(page, 'Jurnal Misi');
+        assert.equal(await page.locator('.pong-board').getAttribute('data-running'), 'false');
+        const ball = await page.locator('.pong-board').getAttribute('data-ball'); await page.waitForTimeout(150);
+        assert.equal(await page.locator('.pong-board').getAttribute('data-ball'), ball);
+        await launchApp(page, 'Arkade Retro');
+        await page.getByRole('button', { name: 'Kembali ke arkade', exact: false }).click();
+        await page.getByRole('button', { name: /Tiga Segaris/ }).click();
+        await page.getByRole('button', { name: 'Mulai permainan', exact: true }).click();
+        for (const cell of [0,3,1,4,2]) await page.locator('[data-cell="' + cell + '"]').click();
+        await page.getByRole('status').filter({ hasText: 'X menang' }).waitFor();
+        assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('dimas-os:v2:state')).highScores.ttt), 10);
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
       await page.waitForFunction(() => [...document.images].filter(img => { const r = img.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && !img.closest('.os-window:not(.active)'); }).every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));

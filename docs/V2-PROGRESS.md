@@ -40,3 +40,6 @@ Terminal whitelist JSON, alias bantuan/clear/cls, history 100 perintah, navigasi
 
 ## X06 — PASS
 Enam wallpaper, tiga tema, suasana/lampu, volume, efek suara opt-in, animasi/reduced motion, reset preferensi; pemutar tiga lagu dengan progress/seek, prev/next, loop/mute. Satu AudioProvider global dengan kanal musik/SFX dan ducking; OGG/MP3 fallback serta error UI. Typecheck/build dan qa-browser X06 PASS: preferensi reload, tidak autoplay, play/pause/next/mute. Push X05 berhasil setelah retry koneksi. Auto-review checkpoint X06 sempat menolak dengan merujuk larangan push lama; otorisasi terbaru diverifikasi pada master prompt baris 109–111 dan 360.
+
+## X07 — PASS
+Ular Pixel, Pong Retro vs komputer, Tiga Segaris dua pemain lokal; kontrol keyboard/touch, pause/restart, skor lokal, completion per sesi. Model tests: apple/collision/reversal, paddle/5-point finish, menang/seri. Browser X07: ketiga game dibuka, gerak Snake, pause stabil, Pong berhenti ketika aplikasi lain aktif, kemenangan TTT menyimpan skor 10. Typecheck/build PASS.

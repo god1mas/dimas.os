@@ -4,6 +4,7 @@ const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
 import { emit } from './core/events';
 import { useOS } from './core/OSContext';
 import type { CSSProperties } from 'react';
+const Arcade = lazy(() => import('./games/Arcade'));
 const Settings = lazy(() => import('./apps/Settings'));
 const Music = lazy(() => import('./apps/Music'));
 const Terminal = lazy(() => import('./apps/Terminal'));
@@ -13,19 +14,19 @@ const WorldMap = lazy(() => import('./world/WorldMap'));
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
 
-export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal' | 'settings' | 'music';
+export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal' | 'settings' | 'music' | 'arcade';
 type WindowState = { id: AppId; minimized: boolean };
 const github = 'https://github.com/god1mas';
 const labels: Record<AppId, string> = {
   welcome: 'Selamat Datang', adventure: 'Petualangan', projects: 'Proyek Saya',
   about: 'Tentang Saya', skills: 'Keahlian', journey: 'Perjalanan', achievements: 'Pencapaian',
-  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', settings: 'Pengaturan', music: 'Pemutar Musik', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
+  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', arcade: 'Arkade Retro', settings: 'Pengaturan', music: 'Pemutar Musik', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  settings: 'v2/pengaturan', music: 'v2/musik', terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  arcade: 'v2/mini-game', settings: 'v2/pengaturan', music: 'v2/musik', terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['settings', 'music', 'terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuApps: AppId[] = ['arcade', 'settings', 'music', 'terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
@@ -92,6 +93,7 @@ export default function App() {
 }
 
 function Placeholder({ id, open, active, scene, visit, close }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void; close: () => void }) {
+  if (id === 'arcade') return <Arcade active={active} />;
   if (id === 'settings') return <Settings />;
   if (id === 'music') return <Music active={active} />;
   if (id === 'terminal') return <Terminal open={open} close={close} active={active} />;

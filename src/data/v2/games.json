@@ -1,0 +1,63 @@
+{
+  "recommendedFirst": "snake",
+  "games": [
+    {
+      "id": "snake",
+      "name": "Ular Pixel",
+      "rules": "Ambil buah, hindari dinding dan tubuh sendiri.",
+      "board": [
+        20,
+        14
+      ],
+      "tickMs": 160,
+      "keyboard": [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "Space"
+      ],
+      "touch": "D-pad",
+      "assets": [
+        "snake-head",
+        "snake-body",
+        "apple"
+      ]
+    },
+    {
+      "id": "pong",
+      "name": "Pong Retro",
+      "rules": "Pantulkan bola, raih lima poin.",
+      "winningScore": 5,
+      "keyboard": [
+        "ArrowUp",
+        "ArrowDown",
+        "Space"
+      ],
+      "touch": "Tombol naik dan turun",
+      "assets": [
+        "pong-ball",
+        "pong-paddle"
+      ]
+    },
+    {
+      "id": "ttt",
+      "name": "Tiga Segaris",
+      "rules": "Susun tiga simbol segaris.",
+      "board": [
+        3,
+        3
+      ],
+      "keyboard": [
+        "Tab",
+        "Enter"
+      ],
+      "touch": "Ketuk sel",
+      "assets": [
+        "ttt-x",
+        "ttt-o"
+      ]
+    }
+  ],
+  "highScores": "local only; no leaderboard; pause on blur or window minimize"
+}
