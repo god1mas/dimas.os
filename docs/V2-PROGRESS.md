@@ -37,3 +37,6 @@ Misi/reward dari JSON, event unik, notifikasi, reset dengan konfirmasi, schema v
 
 ## X05 — PASS
 Terminal whitelist JSON, alias bantuan/clear/cls, history 100 perintah, navigasi panah, integrasi aplikasi, GitHub resmi, rahasia, dan close. Typecheck/build dan qa-browser X05 PASS; input HTML tidak dieksekusi, unknown command aman. Tidak ada eval/shell/network dari parser.
+
+## X06 — PASS
+Enam wallpaper, tiga tema, suasana/lampu, volume, efek suara opt-in, animasi/reduced motion, reset preferensi; pemutar tiga lagu dengan progress/seek, prev/next, loop/mute. Satu AudioProvider global dengan kanal musik/SFX dan ducking; OGG/MP3 fallback serta error UI. Typecheck/build dan qa-browser X06 PASS: preferensi reload, tidak autoplay, play/pause/next/mute. Push X05 berhasil setelah retry koneksi. Auto-review checkpoint X06 sempat menolak dengan merujuk larangan push lama; otorisasi terbaru diverifikasi pada master prompt baris 109–111 dan 360.

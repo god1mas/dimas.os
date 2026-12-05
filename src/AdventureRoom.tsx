@@ -5,7 +5,7 @@ import Dialogue from './world/Dialogue';
 import { useOS } from './core/OSContext';
 import { emit } from './core/events';
 import secrets from './data/v2/easter-eggs.json';
-import { localAmbience, usePageActivity, useSystemMotion } from './hooks/environment';
+import { localAmbience, usePageActivity } from './hooks/environment';
 
 type ObjectId = 'computer' | 'books' | 'map' | 'certificate' | 'notes' | 'lamp' | 'window' | 'dumbbell' | 'phone' | 'character';
 type RoomObject = { id: ObjectId; label: string; x: number; y: number; description: string; app?: AppId };
@@ -23,18 +23,18 @@ const objects: RoomObject[] = [
 ];
 
 export default function AdventureRoom({ open, active = true }: { open: (id: AppId) => void; active?: boolean }) {
-  const { discover } = useOS();
+  const { discover, state, setPreferences, reduced } = useOS();
   const lampCount = useRef(0);
   const trigger = useRef<HTMLElement | null>(null);
   const [exercise, setExercise] = useState(false);
   const [stars, setStars] = useState(false);
   const [characterX, setCharacterX] = useState(173);
   const [showMarkers, setShowMarkers] = useState(false);
-  const [lampOn, setLampOn] = useState(true);
-  const [mode, setMode] = useState<'otomatis' | 'pagi' | 'sore' | 'malam' | 'hujan'>('otomatis');
+  const lampOn = state.preferences.lampOn;
+  const mode = state.preferences.ambience;
   const [hour, setHour] = useState(() => new Date().getHours());
   const playing = usePageActivity(active);
-  const reduced = useSystemMotion();
+
   const effectiveMode = mode === 'otomatis' ? localAmbience(hour) : mode;
   const background = ambience.assets[effectiveMode][lampOn ? 'on' : 'off'].replace('assets/', '/assets/v2/');
   const [pose, setPose] = useState('idle');
@@ -67,8 +67,8 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
     setVisited(current => current.includes(item.id) ? current : [...current, item.id]);
     const finish = () => {
       setMoving(false);
-      if (item.id === 'lamp') { setLampOn(current => !current); lampCount.current++; if (lampCount.current === 5) { discover('lamp-ritual', secrets[0].reward); setStars(true); } }
-      else if (item.id === 'window') setMode(current => current === 'pagi' ? 'sore' : current === 'sore' ? 'malam' : current === 'malam' ? 'hujan' : 'pagi');
+      if (item.id === 'lamp') { setPreferences({ lampOn: !lampOn }); lampCount.current++; if (lampCount.current === 5) { discover('lamp-ritual', secrets[0].reward); setStars(true); } }
+      else if (item.id === 'window') setPreferences({ ambience: mode === 'pagi' ? 'sore' : mode === 'sore' ? 'malam' : mode === 'malam' ? 'hujan' : 'pagi' });
       else if (item.id === 'character' || item.id === 'dumbbell') { setDialog(item); if (item.id === 'character') emit('profile:viewed', 'profile'); }
       else if (item.app) open(item.app);
     };
@@ -80,7 +80,7 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
 
   return <div className={`adventure living-room${!playing || reduced ? ' scene-paused' : ''}`}>
     <div className="room-heading"><strong>01 / RUANG DEVELOPER</strong><span>Mode {effectiveMode} · Lampu {lampOn ? 'menyala' : 'mati'} · {visited.length}/10 objek</span></div>
-    <div className="ambience-controls"><label>Suasana <select aria-label="Suasana" value={mode} onChange={event => setMode(event.target.value as typeof mode)}>{['otomatis','pagi','sore','malam','hujan'].map(value => <option key={value} value={value}>{value}</option>)}</select></label><small>Otomatis mengikuti waktu perangkat.</small></div>
+    <div className="ambience-controls"><label>Suasana <select aria-label="Suasana" value={mode} onChange={event => setPreferences({ ambience: event.target.value as typeof mode })}>{['otomatis','pagi','sore','malam','hujan'].map(value => <option key={value} value={value}>{value}</option>)}</select></label><small>Otomatis mengikuti waktu perangkat.</small></div>
     <div className="room-scene">
       <img className="scene-image" src={background} alt="Ruang developer bergaya piksel dengan komputer, rak buku, peta, lampu, dan jendela" />
       {effectiveMode === 'hujan' && <div className="rain-overlay" aria-hidden="true" />}

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { AppId } from '../App';
 import scenes from '../data/v2/scenes.json';
 import Dialogue from './Dialogue';
-import { usePageActivity, useSystemMotion } from '../hooks/environment';
+import { useOS } from '../core/OSContext';
+import { usePageActivity } from '../hooks/environment';
 import type { SceneId } from './WorldMap';
 type Hotspot = typeof scenes.scenes[number]['hotspots'][number];
 
@@ -13,7 +14,7 @@ export default function OutdoorScene({ sceneId, open, active }: { sceneId: Exclu
   const [dialog, setDialog] = useState<string | null>(null);
   const [markers, setMarkers] = useState(false);
   const activeScene = usePageActivity(active);
-  const reduced = useSystemMotion();
+  const { reduced } = useOS();
   const timer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLElement | null>(null);
 

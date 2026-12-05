@@ -16,6 +16,7 @@ async function launchApp(page, name) {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
       const errors = [];
+      await page.addInitScript(() => { window.__audioPlays = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__audioPlays++; return play.call(this); }; });
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base);
       await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
@@ -81,8 +82,29 @@ async function launchApp(page, name) {
         await input.fill('cls'); await input.press('Enter');
         assert.equal(await page.getByRole('log').innerText(), '');
       }
+      if (Number(phase.slice(1)) >= 6) {
+        assert.equal(await page.evaluate(() => window.__audioPlays), 0, 'Audio must not autoplay');
+        await launchApp(page, 'Pengaturan');
+        await page.locator('.os-window.active').getByRole('button', { name: 'Malam', exact: true }).click();
+        await page.locator('.os-window.active').getByRole('button', { name: 'Pesisir Bawean', exact: true }).click();
+        await page.getByRole('checkbox', { name: 'Kurangi gerakan', exact: true }).check();
+        assert.equal(await page.locator('.desktop').getAttribute('data-wallpaper'), 'bawean');
+        await page.reload(); await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
+        assert.ok((await page.locator('.desktop').getAttribute('class')).includes('theme-night'));
+        assert.equal(await page.locator('.desktop').getAttribute('data-wallpaper'), 'bawean');
+        await launchApp(page, 'Pemutar Musik');
+        assert.equal(await page.evaluate(() => window.__audioPlays), 0);
+        await page.getByRole('button', { name: 'Putar', exact: true }).click();
+        await page.getByRole('button', { name: 'Jeda', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Berikutnya', exact: true }).click();
+        await page.getByRole('heading', { name: 'Angin Pesisir', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Jeda', exact: true }).click();
+        await page.getByRole('button', { name: 'Putar', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Bisukan', exact: true }).click();
+        assert.equal(await page.getByRole('button', { name: 'Aktifkan suara' }).getAttribute('aria-pressed'), 'true');
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
-      await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+      await page.waitForFunction(() => [...document.images].filter(img => { const r = img.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && !img.closest('.os-window:not(.active)'); }).every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No page overflow');
       await page.close();

@@ -2,6 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { SceneId } from './world/WorldMap';
 const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
 import { emit } from './core/events';
+import { useOS } from './core/OSContext';
+import type { CSSProperties } from 'react';
+const Settings = lazy(() => import('./apps/Settings'));
+const Music = lazy(() => import('./apps/Music'));
 const Terminal = lazy(() => import('./apps/Terminal'));
 const Rewards = lazy(() => import('./apps/Rewards'));
 const WorldMap = lazy(() => import('./world/WorldMap'));
@@ -9,19 +13,19 @@ const WorldMap = lazy(() => import('./world/WorldMap'));
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
 
-export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal';
+export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements' | 'terminal' | 'settings' | 'music';
 type WindowState = { id: AppId; minimized: boolean };
 const github = 'https://github.com/god1mas';
 const labels: Record<AppId, string> = {
   welcome: 'Selamat Datang', adventure: 'Petualangan', projects: 'Proyek Saya',
   about: 'Tentang Saya', skills: 'Keahlian', journey: 'Perjalanan', achievements: 'Pencapaian',
-  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
+  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', settings: 'Pengaturan', music: 'Pemutar Musik', terminal: 'Terminal', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  settings: 'v2/pengaturan', music: 'v2/musik', terminal: 'v2/terminal', missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuApps: AppId[] = ['settings', 'music', 'terminal', 'adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
@@ -53,6 +57,8 @@ function WindowFrame({ id, active, minimized, onFocus, onClose, onMinimize, chil
 }
 
 export default function App() {
+  const { state: saved, reduced } = useOS();
+  const preferences = saved.preferences;
   const [scene, setScene] = useState<SceneId>('developer');
   const [booting, setBooting] = useState(true);
   const [windows, setWindows] = useState<WindowState[]>([]);
@@ -62,13 +68,13 @@ export default function App() {
   useEffect(() => { const interval = window.setInterval(() => setTime(new Date()), 30_000); return () => window.clearInterval(interval); }, []);
   useEffect(() => { if (active) document.querySelector<HTMLButtonElement>('.os-window.active .window-controls button:last-child')?.focus(); }, [active]);
   useEffect(() => { const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') setStartOpen(false); }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, []);
-  function open(id: AppId) { if (id === 'about') emit('profile:viewed', 'profile'); setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
+  function open(id: AppId) { emit('app:opened', id); if (id === 'about') emit('profile:viewed', 'profile'); setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
   function visit(id: SceneId) { setScene(id); open('adventure'); }
-  function close(id: AppId) { setWindows(current => current.filter(item => item.id !== id)); }
+  function close(id: AppId) { emit('app:closed', id); setWindows(current => current.filter(item => item.id !== id)); }
   function minimize(id: AppId) { setWindows(current => current.map(item => item.id === id ? { ...item, minimized: true } : item)); }
   function activate(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); }
   if (booting) return <Boot finish={() => setBooting(false)} />;
-  return <div className="desktop">
+  return <div className={`desktop theme-${preferences.theme}${reduced ? ' motion-reduced' : ''}`} data-wallpaper={preferences.wallpaper} style={{ '--wallpaper': `url(/assets/v2/wallpapers/${preferences.wallpaper}.png)` } as CSSProperties}>
     <div className="desktop-topline"><strong>DIMAS.OS / SISTEM PRIBADI</strong><span>Jelajahi dunia kecilku.</span></div>
     <div className="mobile-home"><div className="mobile-hero"><div><strong>DIMAS.OS</strong><p>Jelajahi dunia kecilku.</p><b>Halo, saya Dimas Abdus Syukur.</b><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan →</button></div><img src="/assets/scene/potret-dimas.svg" alt="Potret ilustrasi Dimas" /></div><h2>APLIKASI</h2><nav className="mobile-app-grid" aria-label="Aplikasi mobile">{(['adventure', 'projects', 'about', 'skills', 'journey', 'achievements', 'contact'] as AppId[]).map(id => <button key={id} onClick={() => open(id)}><Icon name={iconNames[id]!} /><span>{shortLabels[id] ?? labels[id]}</span></button>)}<a href={github} target="_blank" rel="noreferrer"><Icon name="tentang-saya" /><span>GitHub ↗</span></a><button onClick={() => open('help')}><Icon name="komputer-saya" /><span>Panduan</span></button></nav><p>CV tersedia setelah berkas asli diberikan. <button onClick={() => open('cv')}>Lihat status CV</button></p></div>
     <nav className="desktop-icons" aria-label="Pintasan desktop">
@@ -86,6 +92,8 @@ export default function App() {
 }
 
 function Placeholder({ id, open, active, scene, visit, close }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void; close: () => void }) {
+  if (id === 'settings') return <Settings />;
+  if (id === 'music') return <Music active={active} />;
   if (id === 'terminal') return <Terminal open={open} close={close} active={active} />;
   if (id === 'missions' || id === 'visitor-achievements') return <Rewards trophies={id === 'visitor-achievements'} />;
   if (id === 'world-map') return <WorldMap visit={visit} />;

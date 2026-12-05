@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ruang-kecil",
+    "title": "Ruang Kecil",
+    "artist": "DIMAS.OS — komposisi sintetis orisinal",
+    "src": "assets/audio/ruang-kecil.ogg",
+    "fallback": "assets/audio/ruang-kecil.mp3",
+    "loop": true
+  },
+  {
+    "id": "angin-pesisir",
+    "title": "Angin Pesisir",
+    "artist": "DIMAS.OS — komposisi sintetis orisinal",
+    "src": "assets/audio/angin-pesisir.ogg",
+    "fallback": "assets/audio/angin-pesisir.mp3",
+    "loop": true
+  },
+  {
+    "id": "langkah-kampus",
+    "title": "Langkah Kampus",
+    "artist": "DIMAS.OS — komposisi sintetis orisinal",
+    "src": "assets/audio/langkah-kampus.ogg",
+    "fallback": "assets/audio/langkah-kampus.mp3",
+    "loop": true
+  }
+]

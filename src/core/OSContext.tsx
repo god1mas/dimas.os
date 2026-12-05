@@ -25,7 +25,7 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
       const next = applyEvent(before, (event as CustomEvent<DomainEvent>).detail);
       if (next === before) return;
       commit(next);
-      for (const id of next.achievements) if (!before.achievements.includes(id)) notify('Pencapaian terbuka: ' + (achievements.find(item => item.id === id)?.title ?? id));
+      for (const id of next.achievements) if (!before.achievements.includes(id)) { notify('Pencapaian terbuka: ' + (achievements.find(item => item.id === id)?.title ?? id)); emit('reward:earned', id); }
     };
     window.addEventListener('dimas:interaction', onEvent);
     return () => window.removeEventListener('dimas:interaction', onEvent);
