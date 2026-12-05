@@ -1,3 +1,4 @@
+import { emit } from './core/events';
 import { useState } from 'react';
 import type { AppId } from './App';
 import { categories, projects } from './data/projects';
@@ -24,7 +25,7 @@ export default function ProjectExplorer({ open }: { open: (id: AppId) => void })
         <div className="explorer-heading"><small>KARYA / 02</small><h1>Proyek saya</h1><p>Jelajahi folder, pilih berkas, lalu baca cerita di balik karya.</p></div>
         <div className="address-bar">D:\PORTOFOLIO\{category === 'Semua' ? 'PROYEK' : category.toUpperCase()}</div>
         <div className="explorer-columns"><section className="folder-column"><h2>FOLDER / KATEGORI</h2><button className={category === 'Semua' ? 'selected' : ''} onClick={() => setCategory('Semua')}><img src="/assets/icons/proyek-saya-folder.svg" alt="" />Semua proyek</button>{categories.map(item => <button key={item} className={category === item ? 'selected' : ''} onClick={() => setCategory(item)}><img src="/assets/icons/proyek-saya-folder.svg" alt="" />{item}</button>)}</section>
-          <section className="file-column"><h2>BERKAS / {visible.length} PROYEK</h2>{visible.map(project => <button key={project.id} className="project-file" onClick={() => setSelectedId(project.id)}><img src="/assets/icons/proyek-saya-folder.svg" alt="" /><span><strong>{project.title}</strong><small>{project.placeholder ? 'PLACEHOLDER DESAIN' : project.summary}</small></span><span aria-hidden="true">›</span></button>)}</section></div>
+          <section className="file-column"><h2>BERKAS / {visible.length} PROYEK</h2>{visible.map(project => <button key={project.id} className="project-file" onClick={() => { setSelectedId(project.id); emit('project:viewed', project.id); }}><img src="/assets/icons/proyek-saya-folder.svg" alt="" /><span><strong>{project.title}</strong><small>{project.placeholder ? 'PLACEHOLDER DESAIN' : project.summary}</small></span><span aria-hidden="true">›</span></button>)}</section></div>
         <p className="explorer-footnote">Nutriva dan Struktiva adalah placeholder desain. Gambar pada detail merupakan ilustrasi kategori.</p>
       </>}
     </main>

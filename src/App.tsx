@@ -1,24 +1,26 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { SceneId } from './world/WorldMap';
 const AdventureWorld = lazy(() => import('./world/AdventureWorld'));
+import { emit } from './core/events';
+const Rewards = lazy(() => import('./apps/Rewards'));
 const WorldMap = lazy(() => import('./world/WorldMap'));
 
 import ProjectExplorer from './ProjectExplorer';
 import PortfolioPage from './PortfolioPage';
 
-export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map';
+export type AppId = 'welcome' | 'adventure' | 'projects' | 'about' | 'skills' | 'journey' | 'achievements' | 'contact' | 'cv' | 'help' | 'world-map' | 'missions' | 'visitor-achievements';
 type WindowState = { id: AppId; minimized: boolean };
 const github = 'https://github.com/god1mas';
 const labels: Record<AppId, string> = {
   welcome: 'Selamat Datang', adventure: 'Petualangan', projects: 'Proyek Saya',
   about: 'Tentang Saya', skills: 'Keahlian', journey: 'Perjalanan', achievements: 'Pencapaian',
-  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia',
+  contact: 'Kontak', cv: 'CV', help: 'Bantuan', 'world-map': 'Peta Dunia', missions: 'Jurnal Misi', 'visitor-achievements': 'Pencapaian Penjelajah',
 };
 const iconNames: Partial<Record<AppId, string>> = {
-  'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
+  missions: 'v2/misi', 'visitor-achievements': 'v2/piala-pengunjung', 'world-map': 'v2/peta', adventure: 'petualangan', projects: 'proyek-saya', about: 'tentang-saya',
   skills: 'keahlian', journey: 'perjalanan', achievements: 'pencapaian', contact: 'kontak',
 };
-const menuApps: AppId[] = ['adventure', 'world-map', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
+const menuApps: AppId[] = ['adventure', 'world-map', 'missions', 'visitor-achievements', 'about', 'projects', 'skills', 'journey', 'achievements', 'contact'];
 const desktopApps: AppId[] = ['achievements', 'adventure', 'contact', 'projects', 'skills', 'journey'];
 const shortLabels: Partial<Record<AppId, string>> = { adventure: 'Petualangan' };
 
@@ -59,7 +61,7 @@ export default function App() {
   useEffect(() => { const interval = window.setInterval(() => setTime(new Date()), 30_000); return () => window.clearInterval(interval); }, []);
   useEffect(() => { if (active) document.querySelector<HTMLButtonElement>('.os-window.active .window-controls button:last-child')?.focus(); }, [active]);
   useEffect(() => { const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') setStartOpen(false); }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, []);
-  function open(id: AppId) { setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
+  function open(id: AppId) { if (id === 'about') emit('profile:viewed', 'profile'); setWindows(current => [...current.filter(item => item.id !== id), { id, minimized: false }]); setStartOpen(false); }
   function visit(id: SceneId) { setScene(id); open('adventure'); }
   function close(id: AppId) { setWindows(current => current.filter(item => item.id !== id)); }
   function minimize(id: AppId) { setWindows(current => current.map(item => item.id === id ? { ...item, minimized: true } : item)); }
@@ -83,6 +85,7 @@ export default function App() {
 }
 
 function Placeholder({ id, open, active, scene, visit }: { id: AppId; open: (id: AppId) => void; active: boolean; scene: SceneId; visit: (id: SceneId) => void }) {
+  if (id === 'missions' || id === 'visitor-achievements') return <Rewards trophies={id === 'visitor-achievements'} />;
   if (id === 'world-map') return <WorldMap visit={visit} />;
   if (id === 'adventure') return <AdventureWorld open={open} active={active} scene={scene} visit={visit} />;
   if (id === 'projects') return <ProjectExplorer open={open} />;

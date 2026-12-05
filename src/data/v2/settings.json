@@ -1,0 +1,66 @@
+{
+  "storageKey": "dimas-os:expansion:v1",
+  "defaults": {
+    "theme": "teal",
+    "wallpaper": "teal-tile",
+    "ambience": "otomatis",
+    "lampOn": true,
+    "musicVolume": 0.35,
+    "soundEnabled": false,
+    "reducedMotion": "system",
+    "musicEnabled": false
+  },
+  "themes": [
+    {
+      "id": "teal",
+      "desktop": "#087B78",
+      "titlebar": "#000080",
+      "text": "#FFFFFF"
+    },
+    {
+      "id": "night",
+      "desktop": "#182533",
+      "titlebar": "#34505F",
+      "text": "#FFFFFF"
+    },
+    {
+      "id": "sand",
+      "desktop": "#bda16f",
+      "titlebar": "#5C4939",
+      "text": "#242C2E"
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "teal-tile",
+      "path": "assets/wallpapers/teal-tile.png"
+    },
+    {
+      "id": "night-tile",
+      "path": "assets/wallpapers/night-tile.png"
+    },
+    {
+      "id": "sand-tile",
+      "path": "assets/wallpapers/sand-tile.png"
+    },
+    {
+      "id": "bawean",
+      "path": "assets/wallpapers/bawean.png"
+    },
+    {
+      "id": "unesa",
+      "path": "assets/wallpapers/unesa.png"
+    },
+    {
+      "id": "developer",
+      "path": "assets/wallpapers/developer.png"
+    }
+  ],
+  "ambienceOptions": [
+    "otomatis",
+    "pagi",
+    "sore",
+    "malam",
+    "hujan"
+  ]
+}

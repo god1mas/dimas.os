@@ -60,6 +60,7 @@ export default function AdventureRoom({ open, active = true }: { open: (id: AppI
   }, [playing, reduced, moving, exercise]);
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current); }, []);
   function interact(item: RoomObject) {
+    emit('hotspot:developer', item.id);
     trigger.current = document.activeElement as HTMLElement;
     if (timer.current !== null) window.clearTimeout(timer.current);
     setDialog(null);

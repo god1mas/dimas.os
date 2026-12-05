@@ -31,3 +31,6 @@ Peta dunia dan tiga lokasi, lazy import scene, gerak dalam walkBounds, tujuh hot
 
 ## X03 — PASS
 Dialog JSON bercabang, pilihan kembali/tutup, Escape dan fokus pulih; rahasia lampu serta latihan dengan deduplikasi sesi dan notifikasi. Hobi yang belum dikonfirmasi ditandai draf. Typecheck/build dan scripts/qa-browser.cjs X03 PASS. Komponen dialog tidak memasang listener ketika scene tidak aktif.
+
+## X04 — PASS
+Misi/reward dari JSON, event unik, notifikasi, reset dengan konfirmasi, schema v2 dan namespace dimas-os:v2:state. Typecheck/build, qa-models (korupsi/validasi/deduplikasi/threshold) dan qa-browser X04 (reload mempertahankan progres) PASS. LocalStorage v1 tidak disentuh.

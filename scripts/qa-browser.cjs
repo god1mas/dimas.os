@@ -56,6 +56,16 @@ async function launchApp(page, name) {
           await page.getByLabel('Suasana', { exact: true }).waitFor();
         }
       }
+      if (Number(phase.slice(1)) >= 4) {
+        await launchApp(page, 'Jurnal Misi');
+        assert.equal(await page.getByRole('progressbar', { name: 'Jelajahi tiga dunia' }).getAttribute('value'), '3');
+        const before = await page.evaluate(() => localStorage.getItem('dimas-os:v2:state'));
+        await page.reload();
+        await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
+        await launchApp(page, 'Pencapaian Penjelajah');
+        await page.getByRole('heading', { name: 'Penjelajah Dunia', exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => localStorage.getItem('dimas-os:v2:state')), before);
+      }
       await page.screenshot({ path: `.qa/v2/${phase}-${viewport.width}.png` });
       await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
       assert.equal(errors.length, 0, errors.join('\n'));
