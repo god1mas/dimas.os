@@ -40,6 +40,12 @@
       "action": "app:contact"
     },
     {
+      "name": "cv",
+      "aliases": ["resume"],
+      "description": "Buka CV / Resume",
+      "action": "app:cv"
+    },
+    {
       "name": "github",
       "aliases": [],
       "description": "Tampilkan tautan GitHub publik",

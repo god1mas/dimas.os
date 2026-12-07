@@ -41,10 +41,10 @@ async function fit(page) {
       assert.equal(await active.getByRole('link',{name:'Kirim email ↗'}).getAttribute('href'),'mailto:dimasabdussyukur@gmail.com');
       assert.equal(await active.getByRole('link',{name:'Buka LinkedIn ↗'}).getAttribute('href'),'https://www.linkedin.com/in/dimas-abdus-syukur-b14720316/');
       await fit(page);
-      await active.getByRole('button',{name:'Lihat status',exact:true}).click();
-      await page.getByRole('heading',{name:'CV belum tersedia'}).waitFor();
+      await active.getByRole('button',{name:'Lihat CV',exact:true}).click();
+      await page.getByRole('heading',{name:'Curriculum Vitae'}).waitFor();
       await page.getByRole('button',{name:'Tutup CV',exact:true}).click();
-      assert.ok(await page.getByRole('button',{name:'Lihat status',exact:true}).evaluate(el => el === document.activeElement));
+      assert.ok(await page.getByRole('button',{name:'Lihat CV',exact:true}).evaluate(el => el === document.activeElement));
       await app(page,'Proyek Saya');
       await page.getByRole('button',{name:'Big Data',exact:true}).click();
       await page.getByRole('button',{name:/BasketInsight/}).click();
@@ -84,7 +84,7 @@ async function fit(page) {
       assert.ok(progress.events['secret:found'].includes('lamp-ritual'));
       await fit(page);
       await app(page,'Terminal');
-      for (const [command, appId] of [['profil','about'],['proyek','projects'],['keahlian','skills'],['perjalanan','journey'],['kontak','contact'],['peta','world-map'],['misi','missions']]) {
+      for (const [command, appId] of [['profil','about'],['proyek','projects'],['keahlian','skills'],['perjalanan','journey'],['kontak','contact'],['cv','cv'],['peta','world-map'],['misi','missions']]) {
         const field = page.getByRole('textbox',{name:'Perintah terminal'});
         await field.fill(command); await field.press('Enter');
         await page.locator('.window-' + appId + '.active').waitFor();
