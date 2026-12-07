@@ -23,9 +23,10 @@ export function modeBounds(mode: WindowMode, area: { width: number; height: numb
   return { x: mode === 'right' ? leftWidth : 0, y: 0, width: mode === 'right' ? area.width - leftWidth : leftWidth, height: area.height };
 }
 export function initialBounds(id: string, area: { width: number; height: number }): Bounds {
-  const compact = ['welcome', 'cv', 'help'].includes(id);
-  const width = Math.min(compact ? 720 : id === 'adventure' ? 1160 : 1110, Math.max(360, area.width - (id === 'adventure' ? 180 : 250)));
-  const height = compact ? Math.min(340, area.height - 60) : Math.min(790, area.height - 62);
+  const compact = ['welcome', 'help'].includes(id);
+  const cv = id === 'cv';
+  const width = Math.min(cv ? 860 : compact ? 720 : id === 'adventure' ? 1160 : 1110, Math.max(360, area.width - (id === 'adventure' ? 180 : 250)));
+  const height = cv ? Math.min(690, area.height - 60) : compact ? Math.min(340, area.height - 60) : Math.min(790, area.height - 62);
   return clampBounds({ x: Math.round((area.width - width) / 2), y: compact ? Math.round(area.height * .17) : 52, width, height }, area);
 }
 function validBounds(value: unknown): value is Bounds {
