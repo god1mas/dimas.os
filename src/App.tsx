@@ -232,7 +232,7 @@ function Placeholder({ id, open, mobile, active, scene, visit, close, viewProjec
   if (id === 'projects') return <ProjectExplorer open={open} request={projectRequest} />;
   if (id === 'about' || id === 'skills' || id === 'journey' || id === 'achievements' || id === 'contact') return <PortfolioPage id={id} open={open} />;
   if (id === 'help') return <div className="plain-panel"><h1>Panduan petualangan</h1><p>Ketuk objek di gambar atau pilih namanya pada daftar. Karakter akan mendekat, lalu membuka catatan atau aplikasi terkait. Lampu dan jendela dapat diubah. Semua objek bisa dipilih dengan tombol Tab dan Enter.</p><button className="retro-button" onClick={() => open('adventure')}>Kembali ke ruang</button></div>;
-  if (id === 'welcome') return <div className="plain-panel"><small>DIMAS.OS / 2.0 · 2.0.0</small><h1>Selamat datang di DIMAS.OS</h1><p>Pilih jalurmu: lihat karya langsung atau jelajahi ruang developer.</p><div className="button-row"><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan</button><button className="retro-button" onClick={() => open('projects')}>Lihat proyek</button></div></div>;
+  if (id === 'welcome') return <div className="plain-panel"><small>DIMAS.OS / 2.0 · 2.0.1</small><h1>Selamat datang di DIMAS.OS</h1><p>Pilih jalurmu: lihat karya langsung atau jelajahi ruang developer.</p><div className="button-row"><button className="retro-button" onClick={() => open('adventure')}>Mulai petualangan</button><button className="retro-button" onClick={() => open('projects')}>Lihat proyek</button></div></div>;
   if (id === 'cv') return <CVViewer mobile={mobile} />;
   return <div className="plain-panel"><h1>{labels[id]}</h1><p>Ruang ini sedang disiapkan.</p></div>;
 }
