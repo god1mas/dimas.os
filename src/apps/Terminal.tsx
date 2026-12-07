@@ -3,7 +3,7 @@ import type { AppId } from '../App';
 import commands from '../data/v2/terminal-commands.json';
 import { emit } from '../core/events';
 import { useOS } from '../core/OSContext';
-const actions: Record<string, AppId> = { 'app:about': 'about', 'app:projects': 'projects', 'app:skills': 'skills', 'app:journey': 'journey', 'app:contact': 'contact', 'app:world-map': 'world-map', 'app:missions': 'missions' };
+const actions: Record<string, AppId> = { 'app:about': 'about', 'app:projects': 'projects', 'app:skills': 'skills', 'app:journey': 'journey', 'app:contact': 'contact', 'app:cv': 'cv', 'app:world-map': 'world-map', 'app:missions': 'missions' };
 type Line = { text: string; github?: boolean };
 export default function Terminal({ open, close, active }: { open: (id: AppId) => void; close: () => void; active: boolean }) {
   const { discover } = useOS();
