@@ -1,7 +1,7 @@
 export type ProjectCategory = 'Web Development' | 'Mobile Development' | 'AI & Machine Learning' | 'Internet of Things' | 'Big Data' | 'Game & Eksperimen' | 'Pengolahan Citra' | 'Konsep';
 export type Project = {
   id: string; title: string; category: ProjectCategory; summary: string; features: string[];
-  stack: string[]; repository?: string; source?: string; note?: string; placeholder?: boolean;
+  stack: string[]; repository?: string; website?: string; source?: string; note?: string; placeholder?: boolean;
 };
 
 const repo = (name: string) => `https://github.com/god1mas/${name}`;
@@ -13,6 +13,15 @@ export const projects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], repository: repo('sungairujing-marketplace'),
     source: `${repo('sungairujing-marketplace')}/blob/main/README.md`,
     note: 'README publik menyatakan fondasi selesai; fitur marketplace belum diimplementasikan. Tidak ditampilkan sebagai produk siap pakai.',
+  },
+  {
+    id: 'bawean-menfess', title: 'Bawean Menfess', category: 'Web Development',
+    summary: 'Platform komunitas anonim untuk masyarakat Bawean dan perantauan yang memungkinkan pengiriman cerita, pertanyaan, dan pesan tanpa akun pengguna.',
+    features: ['Pengiriman menfess anonim dan pelacakan status melalui kode atau tautan privat', 'Dashboard moderasi dengan pencarian, filter, dan riwayat audit', 'Autentikasi dan otorisasi khusus administrator', 'Validasi server-side dan rate limiting berbasis PostgreSQL', 'Antarmuka responsif desktop dan mobile'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Prisma', 'Better Auth', 'Zod', 'Vitest', 'Playwright'],
+    repository: repo('bawean-menfess'), website: 'https://bawean-menfess.vercel.app',
+    source: `${repo('bawean-menfess')}/blob/main/README.md`,
+    note: 'Pengiriman, pelacakan, dan moderasi telah diimplementasikan menurut README serta dokumentasi D2. Deployment production Vercel berstatus READY saat audit, tetapi akses publik dan alur end-to-end production belum terverifikasi. Publikasi ke media sosial dilakukan manual, bukan melalui integrasi Instagram otomatis.',
   },
   {
     id: 'kelasku', title: 'KelasKu', category: 'Mobile Development',

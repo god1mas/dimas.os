@@ -133,9 +133,14 @@ async function launchApp(page, name) {
       if (Number(phase.slice(1)) >= 8) {
         await launchApp(page, 'Mode Rekruter');
         await page.locator('.featured-projects article').first().waitFor();
-        assert.equal(await page.locator('.featured-projects article').count(), 8);
+        assert.equal(await page.locator('.featured-projects article').count(), 9);
         await page.locator('.featured-projects button').first().click();
         await page.locator('.os-window.active.window-projects').waitFor();
+        await launchApp(page, 'Mode Rekruter');
+        await page.locator('.featured-projects').getByRole('button', { name: 'Lihat Bawean Menfess →', exact: true }).click();
+        const menfess = page.locator('.os-window.active.window-projects');
+        await menfess.getByRole('heading', { name: 'Bawean Menfess', exact: true }).waitFor();
+        assert.equal(await menfess.getByRole('link', { name: 'Buka website ↗' }).getAttribute('href'), 'https://bawean-menfess.vercel.app');
         await launchApp(page, 'Pohon Keahlian');
         await page.getByRole('button', { name: 'Aplikasi Mobile', exact: true }).click();
         await page.locator('.evidence-list button').first().click();
