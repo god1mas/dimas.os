@@ -53,7 +53,18 @@ async function fit(page) {
       assert.equal(await page.locator('.os-window.active').getByRole('link',{name:/demo/i}).count(),0);
       await page.getByRole('button',{name:'Proyek lainnya'}).click();
       await page.getByRole('button',{name:'Semua proyek',exact:true}).click();
-      assert.equal(await page.locator('.project-file').count(),10);
+      assert.equal(await page.locator('.project-file').count(),11);
+      await page.getByRole('button',{name:'Web Development',exact:true}).click();
+      await page.locator('.project-file').filter({hasText:'Bawean Menfess'}).click();
+      const menfess = page.locator('.os-window.active.window-projects');
+      await menfess.getByRole('heading',{name:'Bawean Menfess',exact:true}).waitFor();
+      assert.equal(await menfess.getByRole('link',{name:'Lihat repository ↗'}).getAttribute('href'),'https://github.com/god1mas/bawean-menfess');
+      assert.equal(await menfess.getByRole('link',{name:'Buka website ↗'}).getAttribute('href'),'https://bawean-menfess.vercel.app');
+      assert.equal(await menfess.getByRole('link',{name:'Buka website ↗'}).getAttribute('target'),'_blank');
+      await fit(page);
+      await page.waitForFunction(key => JSON.parse(localStorage.getItem(key)).events['project:viewed']?.includes('bawean-menfess'),key);
+      await page.getByRole('button',{name:'Proyek lainnya'}).click();
+      await page.getByRole('button',{name:'Semua proyek',exact:true}).click();
       for (const title of ['Nutriva','Struktiva']) {
         await page.getByRole('button',{name:new RegExp(title)}).click();
         await page.getByText('KONSEP / PLACEHOLDER',{exact:false}).waitFor();
