@@ -22,7 +22,7 @@ async function fit(page) {
       const page = await browser.newPage({ viewport, reducedMotion: 'reduce', hasTouch: true });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(base);
+      await page.goto(base+'/?lang=id');
       await page.locator('.desktop').waitFor(); // Verify automatic boot completes.
       if (viewport.width > 700) {
         const shortcut = page.getByRole('button', { name: 'Komputer Saya', exact:true });
@@ -34,7 +34,8 @@ async function fit(page) {
         assert.ok(await shortcut.evaluate(el => el === document.activeElement), 'Restore shortcut focus');
       }
       await app(page, 'Perjalanan');
-      for (const phrase of ['Perjalanan singkat saya di Pulau Bawean.', 'semester 5', 'September–Desember 2025', 'Februari–Mei 2026', 'Infinite Learning Indonesia', 'Hustler pada proyek Nutriva']) assert.ok(await page.locator('.os-window.active').getByText(phrase,{exact:false}).count());
+      for (const phrase of ['Pulau Bawean', '2024', 'September', 'Februari', 'Infinite Learning Indonesia', 'Nutriva', 'IMBAS', 'Bawean Menfess']) assert.ok(await page.locator('.os-window.active').getByText(phrase,{exact:false}).count());
+      assert.equal(await page.locator('.os-window.active').getByRole('button',{name:/Buka daftar proyek|Jelajahi karya/}).count(),0);
       await fit(page);
       await app(page, 'Kontak');
       const active = page.locator('.os-window.active');
@@ -46,7 +47,7 @@ async function fit(page) {
       await page.getByRole('button',{name:'Tutup CV',exact:true}).click();
       assert.ok(await page.getByRole('button',{name:'Lihat CV',exact:true}).evaluate(el => el === document.activeElement));
       await app(page,'Proyek Saya');
-      await page.getByRole('button',{name:'Big Data',exact:true}).click();
+      await page.getByRole('button',{name:'Lainnya',exact:true}).click();
       await page.getByRole('button',{name:/BasketInsight/}).click();
       await page.getByRole('heading',{name:'BasketInsight',exact:true}).waitFor();
       await fit(page);
@@ -58,19 +59,19 @@ async function fit(page) {
       await page.locator('.project-file').filter({hasText:'Bawean Menfess'}).click();
       const menfess = page.locator('.os-window.active.window-projects');
       await menfess.getByRole('heading',{name:'Bawean Menfess',exact:true}).waitFor();
-      assert.equal(await menfess.getByRole('link',{name:'Lihat repository ↗'}).getAttribute('href'),'https://github.com/god1mas/bawean-menfess');
-      assert.equal(await menfess.getByRole('link',{name:'Buka website ↗'}).getAttribute('href'),'https://bawean-menfess.vercel.app');
-      assert.equal(await menfess.getByRole('link',{name:'Buka website ↗'}).getAttribute('target'),'_blank');
+      assert.equal(await menfess.getByRole('link',{name:/Lihat Repository/}).getAttribute('href'),'https://github.com/god1mas/bawean-menfess');
+      assert.equal(await menfess.getByRole('link',{name:/Buka Website/}).getAttribute('href'),'https://bawean-menfess.vercel.app/');
+      assert.equal(await menfess.getByRole('link',{name:/Buka Website/}).getAttribute('target'),'_blank');
       await fit(page);
       await page.waitForFunction(key => JSON.parse(localStorage.getItem(key)).events['project:viewed']?.includes('bawean-menfess'),key);
       await page.getByRole('button',{name:'Proyek lainnya'}).click();
       await page.getByRole('button',{name:'Semua proyek',exact:true}).click();
-      for (const title of ['Nutriva','Struktiva']) {
-        await page.getByRole('button',{name:new RegExp(title)}).click();
-        await page.getByText('KONSEP / PLACEHOLDER',{exact:false}).waitFor();
-        assert.equal(await page.locator('.os-window.active .detail-actions a').count(),0);
-        await page.getByRole('button',{name:'Proyek lainnya'}).click();
-      }
+      assert.equal(await page.getByRole('button',{name:/Struktiva|Finger Vein Attendance/}).count(),0);
+      await page.getByRole('button',{name:/Nutriva/}).click();
+      await page.getByRole('heading',{name:'Nutriva',exact:true}).waitFor();
+      assert.equal(await page.getByRole('link',{name:/Buka Website/}).getAttribute('href'),'https://nutriva-id.netlify.app/');
+      assert.equal(await page.locator('.project-shot img').count(),1);
+      await page.getByRole('button',{name:'Proyek lainnya'}).click();
       await app(page,'Petualangan');
       for (const [object, windowName] of [['Komputer','Proyek Saya'],['Rak buku','Pohon Keahlian'],['Peta Bawean','Peta Dunia'],['Sertifikat','Pencapaian'],['Papan catatan','Catatan Developer'],['Smartphone','Kontak']]) {
         await page.getByRole('button',{name:object,exact:true}).click();
@@ -144,7 +145,7 @@ async function fit(page) {
           Storage.prototype.setItem = () => { throw new DOMException('Denied','QuotaExceededError'); };
         }
       },{key,blocked});
-      await page.goto(base+'/?mode=recruiter');
+      await page.goto(base+'/?mode=recruiter&lang=id');
       await app(page,'Jurnal Misi');
       if (blocked) await page.getByText('Penyimpanan perangkat tidak tersedia.',{exact:false}).waitFor();
       await page.getByRole('button',{name:'Reset progres penjelajah'}).click();
@@ -167,7 +168,7 @@ async function fit(page) {
       window.Audio.prototype = NativeAudio.prototype;
     });
     await page.route('**/*.ogg',route=>route.abort());
-    await page.goto(base+'/?mode=recruiter');
+    await page.goto(base+'/?mode=recruiter&lang=id');
     await app(page,'Pemutar Musik');
     await page.getByRole('button',{name:'Putar',exact:true}).click();
     await page.waitForFunction(()=>window.__audios.some(audio=>audio.src.endsWith('.mp3') && !audio.paused && audio.duration > 0));

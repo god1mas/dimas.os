@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0-rc.1 — Portfolio and global experience update
+
+- Reworked the catalog into 11 sourced projects and four categories. Added owner-supplied screenshots, a real portrait, a local DIMAS.OS screenshot, and project image previews.
+- Added documented Nutriva, RainGuard, DIMAS.OS, Bawean Menfess, EduPredict, and updated remaining project details with source and status notes.
+- Added English as the default interface language and live Indonesian switching across desktop, adventure, applications, project content, SEO metadata, and accessibility text. Existing local progress remains compatible.
+- Added a locale-aware taskbar date/time, battery indicator with explicit unavailable fallback, language shortcut, professional journey, and AI-assisted productivity skills.
+- Retained the 13 expansion features, Advanced Window Manager, CV Viewer, and existing PDF bytes. Added four-viewport bilingual browser QA and release documentation.
+
 ## 2.0.0-rc.1 — Phase 09.1
 
 - Jendela desktop dapat dipindah, diubah dari delapan arah, dimaksimalkan, dipulihkan, dan di-snap ke kiri, kanan, atau atas dengan pratinjau.

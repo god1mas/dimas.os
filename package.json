@@ -1,7 +1,7 @@
 {
   "name": "dimas-os",
   "private": true,
-  "version": "2.0.2",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "node scripts/test.cjs && node scripts/test-window.cjs",
-    "test:browser": "node scripts/qa-browser.cjs X09 && node scripts/qa-regression.cjs && node scripts/qa-error.cjs && node scripts/qa-cv.cjs",
+    "test:browser": "node scripts/qa-browser.cjs X09 && node scripts/qa-regression.cjs && node scripts/qa-error.cjs && node scripts/qa-cv.cjs && node scripts/qa-v21.cjs",
     "test:window": "node scripts/qa-window-manager.cjs"
   },
   "dependencies": {

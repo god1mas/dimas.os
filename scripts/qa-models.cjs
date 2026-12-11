@@ -1,5 +1,19 @@
 const assert = require('node:assert/strict');
 const { parseState, applyEvent, emptyState } = require('../.qa/model/core/store.js');
+const { projects, categories } = require('../.qa/model/data/projects.js');
+assert.equal(projects.length, 11);
+assert.deepEqual(categories, ['Web Development', 'Mobile Development', 'AI & Machine Learning', 'Others']);
+assert.equal(new Set(projects.map(project => project.id)).size, 11);
+assert.ok(projects.every(project => !['finger-vein', 'struktiva'].includes(project.id)));
+assert.ok(projects.find(project => project.id === 'nutriva').website);
+assert.equal(emptyState().preferences.language, 'en');
+const legacy = parseState(JSON.stringify({ version: 2, preferences: { theme: 'night' }, events: { 'project:viewed': ['finger-vein', 'struktiva', 'ecohome'] }, achievements: [], highScores: { snake: 7 } }));
+assert.equal(legacy.preferences.language, 'en');
+assert.equal(legacy.preferences.theme, 'night');
+assert.equal(legacy.highScores.snake, 7);
+assert.deepEqual(legacy.events['project:viewed'], ['finger-vein', 'struktiva', 'ecohome']);
+assert.ok(legacy.achievements.includes('ach-proyek'));
+assert.equal(parseState(JSON.stringify({ version: 2, preferences: { language: 'xx' } })).preferences.language, 'en');
 assert.deepEqual(parseState('{broken'), emptyState());
 assert.deepEqual(parseState('{"version":1}'), emptyState());
 let state = emptyState();
@@ -16,7 +30,7 @@ assert.deepEqual(dirty.events['scene:entered'], ['developer']);
 assert.deepEqual(dirty.achievements, []);
 assert.equal(dirty.highScores.snake, 0);
 assert.equal(applyEvent(state, { type: 'unknown', entityId: 'fake' }), state);
-console.log('PASS: versioned storage, corruption fallback, validation, unique events, achievement thresholds');
+console.log('PASS: 11 projects/four categories, versioned storage, locale migration, legacy achievements, validation and thresholds');
 if (require('node:fs').existsSync(require('node:path').join(__dirname, '../.qa/model/games/models.js'))) {
   const { newSnake, snakeStep, newPong, pongStep, tttResult } = require('../.qa/model/games/models.js');
   let snake = newSnake();

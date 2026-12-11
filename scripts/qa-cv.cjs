@@ -39,7 +39,7 @@ async function rect(locator) {
       await page.setViewportSize(viewport);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(base);
+      await page.goto(base+'/?lang=id');
       await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
       if (viewport.width <= 700) {
         await page.getByRole('navigation', { name: 'Aplikasi mobile' }).getByRole('button', { name: 'CV', exact: true }).click();

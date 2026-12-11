@@ -27,7 +27,7 @@ async function inside(page, selector = '.os-window.active') {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, { width: 390, height: 844 }, { width: 360, height: 800 }]) {
       const page = await browser.newPage({ viewport, reducedMotion: 'reduce', hasTouch: true });
       const errors = []; page.on('pageerror', e => errors.push(e.message));
-      await page.goto(base); await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
+      await page.goto(base+'/?lang=id'); await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
       await open(page, 'Petualangan');
       await page.locator('.room-scene .hotspot').first().waitFor();
       await page.screenshot({ path: `.qa/v2/window-normal-${viewport.width}.png` });

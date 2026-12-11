@@ -2,13 +2,13 @@ import missions from '../data/v2/missions.json';
 import { projects } from '../data/projects';
 import type { DomainEvent } from './events';
 export const STORAGE_KEY = 'dimas-os:v2:state';
-export type Preferences = { theme: 'teal' | 'night' | 'sand'; wallpaper: string; ambience: 'otomatis' | 'pagi' | 'sore' | 'malam' | 'hujan'; lampOn: boolean; volume: number; soundEnabled: boolean; animations: boolean; reducedMotion: 'system' | 'on'; muted: boolean; loop: boolean };
+export type Preferences = { language: 'en' | 'id'; theme: 'teal' | 'night' | 'sand'; wallpaper: string; ambience: 'otomatis' | 'pagi' | 'sore' | 'malam' | 'hujan'; lampOn: boolean; volume: number; soundEnabled: boolean; animations: boolean; reducedMotion: 'system' | 'on'; muted: boolean; loop: boolean };
 export type GameId = 'snake' | 'pong' | 'ttt';
 export type SavedState = { version: 2; preferences: Preferences; events: Record<string, string[]>; achievements: string[]; highScores: Record<GameId, number> };
-export const defaults: Preferences = { theme: 'teal', wallpaper: 'teal-tile', ambience: 'otomatis', lampOn: true, volume: .35, soundEnabled: false, animations: true, reducedMotion: 'system', muted: false, loop: false };
+export const defaults: Preferences = { language: 'en', theme: 'teal', wallpaper: 'teal-tile', ambience: 'otomatis', lampOn: true, volume: .35, soundEnabled: false, animations: true, reducedMotion: 'system', muted: false, loop: false };
 export const emptyState = (): SavedState => ({ version: 2, preferences: { ...defaults }, events: {}, achievements: [], highScores: { snake: 0, pong: 0, ttt: 0 } });
 const validEvents: Record<string, string[]> = {
-  'profile:viewed': ['profile'], 'project:viewed': projects.map(project => project.id),
+  'profile:viewed': ['profile'], 'project:viewed': [...projects.map(project => project.id), 'finger-vein', 'struktiva'],
   'scene:entered': ['developer', 'bawean', 'unesa'], 'hotspot:developer': ['computer','books','map','certificate','notes','lamp','window','dumbbell','phone','character'],
   'secret:found': ['lamp-ritual','terminal-secret','exercise'], 'terminal:help': ['help'],
 };
@@ -30,7 +30,7 @@ export function parseState(raw: string | null): SavedState {
     if (!isObject(data) || data.version !== 2) return result;
     if (isObject(data.preferences)) {
       const input = data.preferences;
-      const choices = { theme: ['teal','night','sand'], wallpaper: ['teal-tile','night-tile','sand-tile','bawean','unesa','developer'], ambience: ['otomatis','pagi','sore','malam','hujan'], reducedMotion: ['system','on'] };
+      const choices = { language: ['en','id'], theme: ['teal','night','sand'], wallpaper: ['teal-tile','night-tile','sand-tile','bawean','unesa','developer'], ambience: ['otomatis','pagi','sore','malam','hujan'], reducedMotion: ['system','on'] };
       for (const key of Object.keys(choices) as (keyof typeof choices)[]) if (typeof input[key] === 'string' && choices[key].includes(input[key])) Object.assign(result.preferences, { [key]: input[key] });
       for (const key of ['lampOn','soundEnabled','animations','muted','loop'] as const) if (typeof input[key] === 'boolean') result.preferences[key] = input[key];
       if (typeof input.volume === 'number' && Number.isFinite(input.volume)) result.preferences.volume = Math.max(0, Math.min(1, input.volume));

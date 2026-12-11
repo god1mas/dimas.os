@@ -6,7 +6,7 @@ const apps=[['recruiter','Mode Rekruter'],['projects','Proyek Saya'],['adventure
 (async()=>{fs.mkdirSync('.qa/v2/visual',{recursive:true});const browser=await chromium.launch({headless:true});try{
 for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:360,height:800},{width:1366,height:768}]){
  const page=await browser.newPage({viewport,reducedMotion:'reduce'});
- await page.goto(base);await page.getByRole('button',{name:'Lewati pembukaan'}).click();
+ await page.goto(base+'/?lang=id');await page.getByRole('button',{name:'Lewati pembukaan'}).click();
  await page.waitForFunction(()=>[...document.images].filter(img=>img.getBoundingClientRect().height>0).every(img=>img.complete&&img.naturalWidth>0));
  await page.screenshot({path:'.qa/v2/visual/desktop-'+viewport.width+'.png'});
  await page.getByRole('button',{name:/Mulai$/}).click();

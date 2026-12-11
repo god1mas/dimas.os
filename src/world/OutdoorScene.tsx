@@ -5,9 +5,12 @@ import Dialogue from './Dialogue';
 import { useOS } from '../core/OSContext';
 import { usePageActivity } from '../hooks/environment';
 import type { SceneId } from './WorldMap';
+import { useLocale } from '../i18n';
+import { objectEn } from './labels';
 type Hotspot = typeof scenes.scenes[number]['hotspots'][number];
 
 export default function OutdoorScene({ sceneId, open, active }: { sceneId: Exclude<SceneId, 'developer'>; open: (id: AppId) => void; active: boolean }) {
+  const { text } = useLocale();
   const scene = scenes.scenes.find(item => item.id === sceneId)!;
   const [position, setPosition] = useState(scene.spawn);
   const [moving, setMoving] = useState(false);
@@ -32,8 +35,8 @@ export default function OutdoorScene({ sceneId, open, active }: { sceneId: Exclu
   }
 
   return <div className={`adventure outdoor-scene${!activeScene || reduced ? ' scene-paused' : ''}`}>
-    <div className="room-scene"><img className="scene-image" src={scene.background.replace('assets/', '/assets/v2/')} alt={`Ilustrasi pixel art ${scene.name}`} /><img className={`world-character${moving ? ' walking' : ' idle'}`} src={`/assets/v2/characters/${moving ? 'walk-01' : 'idle'}.png`} alt="" style={{ left: `${position[0] / 4}%`, top: `${position[1] / 206 * 100}%` }} />{scene.hotspots.map((hotspot, index) => <button key={hotspot.id} className={`hotspot${markers ? ' markers-on' : ''}`} style={{ left: `${(hotspot.rect[0] + hotspot.rect[2] / 2) / 4}%`, top: `${(hotspot.rect[1] + hotspot.rect[3] / 2) / 206 * 100}%` }} aria-label={`Interaksi: ${hotspot.label}`} onClick={() => interact(hotspot)}><span>{index + 1}</span></button>)}</div>
-    {dialog && activeScene && <Dialogue key={dialog} start={dialog} close={closeDialog} open={open} label="Dialog lokasi" />}
-    <div className="object-navigation"><h2>JELAJAHI LOKASI</h2><div>{scene.hotspots.map(hotspot => <button key={hotspot.id} onClick={() => interact(hotspot)}>{hotspot.label}</button>)}</div></div><button className="retro-button" onClick={() => setMarkers(!markers)} aria-pressed={markers}>{markers ? 'Sembunyikan objek' : 'Tampilkan objek'}</button><p className="scene-caption">Ilustrasi lokasi untuk petualangan, bukan replika tempat sebenarnya.</p>
+    <div className="room-scene"><img className="scene-image" src={scene.background.replace('assets/', '/assets/v2/')} alt={text(`Pixel art illustration of ${sceneId === 'bawean' ? 'Bawean Coast' : 'UNESA Campus'}`, `Ilustrasi pixel art ${scene.name}`)} /><img className={`world-character${moving ? ' walking' : ' idle'}`} src={`/assets/v2/characters/${moving ? 'walk-01' : 'idle'}.png`} alt="" style={{ left: `${position[0] / 4}%`, top: `${position[1] / 206 * 100}%` }} />{scene.hotspots.map((hotspot, index) => <button key={hotspot.id} className={`hotspot${markers ? ' markers-on' : ''}`} style={{ left: `${(hotspot.rect[0] + hotspot.rect[2] / 2) / 4}%`, top: `${(hotspot.rect[1] + hotspot.rect[3] / 2) / 206 * 100}%` }} aria-label={`${text('Interact with', 'Interaksi:')} ${text(objectEn[hotspot.id] ?? hotspot.label, hotspot.label)}`} onClick={() => interact(hotspot)}><span>{index + 1}</span></button>)}</div>
+    {dialog && activeScene && <Dialogue key={dialog} start={dialog} close={closeDialog} open={open} label={text('Location dialogue', 'Dialog lokasi')} />}
+    <div className="object-navigation"><h2>{text('EXPLORE LOCATION', 'JELAJAHI LOKASI')}</h2><div>{scene.hotspots.map(hotspot => <button key={hotspot.id} onClick={() => interact(hotspot)}>{text(objectEn[hotspot.id] ?? hotspot.label, hotspot.label)}</button>)}</div></div><button className="retro-button" onClick={() => setMarkers(!markers)} aria-pressed={markers}>{markers ? text('Hide objects', 'Sembunyikan objek') : text('Show objects', 'Tampilkan objek')}</button><p className="scene-caption">{text('Adventure illustration, not a replica of the real place.', 'Ilustrasi lokasi untuk petualangan, bukan replika tempat sebenarnya.')}</p>
   </div>;
 }
