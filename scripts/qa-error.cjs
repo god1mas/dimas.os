@@ -7,7 +7,7 @@ const base = process.env.QA_URL || 'http://127.0.0.1:4173';
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       const page = await browser.newPage({ viewport });
       await page.route('**/assets/Terminal-*.js', route => route.abort());
-      await page.goto(base);
+      await page.goto(base+'/?lang=id');
       await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
       await page.getByRole('button', { name: /Mulai$/ }).click();
       await page.getByRole('navigation', { name: 'Menu Mulai' }).getByRole('button', { name: 'Terminal', exact: true }).click();

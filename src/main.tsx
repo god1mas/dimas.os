@@ -5,6 +5,7 @@ import './styles.css';
 import './v2.css';
 import './windowManager.css';
 import './cv.css';
+import './v21.css';
 import { AudioProvider } from './core/AudioProvider';
 import { OSProvider } from './core/OSContext';
 

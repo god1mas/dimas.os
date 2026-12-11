@@ -1,97 +1,52 @@
-# DIMAS.OS / 2.0 — Petualangan Digital
+# DIMAS.OS — Interactive Portfolio & Digital Adventure
 
-**2.0.0-rc.1 · Release candidate untuk review.**
+**Version 2.1.0-rc.1** is a review candidate on `develop/v2.1`. The public production site remains on its approved stable release until the owner approves deployment.
 
-Portofolio Dimas Abdus Syukur dalam desktop retro 90-an dan petualangan point-and-click. React, Vite, TypeScript, CSS, dan DOM 2D. Seluruh aplikasi berjalan di browser, tanpa backend, database, WebGL, atau game engine.
+DIMAS.OS is Dimas Abdus Syukur's bilingual portfolio: a retro desktop, movable windows, and a 2D point-and-click adventure. It runs entirely in the browser with React, TypeScript, Vite, CSS, and Canvas 2D. No backend or database is required.
 
-![Desktop DIMAS.OS 2.0](docs/screenshots/desktop-1440.png)
+![DIMAS.OS desktop in English](docs/screenshots/v21/desktop-en-1440.png)
 
-## Menjalankan
+## Run
 
-Gunakan Node.js 20.19+ atau 22.12+ sesuai engines Vite 7 (QA memakai Node 24.19.0). Jika node_modules sudah tersedia, langsung jalankan dev server.
+Use Node.js 20.19+ or 22.12+.
 
 ```powershell
 npm.cmd ci
 npm.cmd run dev -- --host 127.0.0.1
 ```
 
-Mode Rekruter langsung: buka `http://127.0.0.1:5173/?mode=recruiter`. Boot juga menyediakan tombol untuk melewati pembukaan atau langsung membuka Mode Rekruter.
+The default language is English. Switch to Bahasa Indonesia in Settings, the taskbar, or with Alt+Shift+L. Preferences persist in local storage. Open Recruiter Mode directly with `?mode=recruiter`.
+
+## What is included
+
+- Project Explorer with 11 projects in Web Development, Mobile Development, AI & Machine Learning, and Others. Details show sourced descriptions, roles, status, features, stack, original screenshots, and verified links. Portrait screenshots retain their proportions.
+- Profile, professional journey, skills, AI-assisted productivity, recruiter view, contact, and downloadable CV PDF.
+- Retro desktop, Start menu, advanced window manager, taskbar, clock, local date, battery indicator when the browser supports it, and six wallpapers.
+- Three explorable locations, branching dialogue, terminal, missions, visitor achievements, three mini-games, music player, and developer notes.
+- Keyboard controls, alternative hotspot navigation, reduced-motion support, and mobile layouts.
+
+Project content lives in [projects.ts](src/data/projects.ts), experience in [experience.ts](src/data/experience.ts), and profile details in [profile.ts](src/data/profile.ts). The original CV is served from `public/assets/documents/CV-Dimas-Abdus-Syukur.pdf`. Project screenshots were supplied by the owner, except the DIMAS.OS screenshot captured from this local preview. Gesture Pong retains a labeled illustration because no verified screenshot was supplied.
+
+The original 13 expansion features, CV viewer, and Advanced Window Manager remain available. Existing local progress and achievement IDs are retained when preferences migrate to English.
+
+## Verify
+
+Use an existing Playwright installation; the browser scripts do not install Chromium.
 
 ```powershell
+$env:PLAYWRIGHT_MODULE = 'C:\Project\SungairujingMarketplace\node_modules\playwright-core'
+$env:QA_URL = 'http://127.0.0.1:4173'
 npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
 npm.cmd run preview -- --host 127.0.0.1
-```
-
-## Fitur
-
-1. Terminal berbasis whitelist, bantuan, riwayat, alias, dan pintasan aplikasi.
-2. Rahasia lampu, terminal, dan animasi latihan.
-3. Dialog bercabang dengan navigasi kembali dan Escape.
-4. Jurnal misi opsional dengan progres aktivitas unik.
-5. Pencapaian Penjelajah, terpisah dari pencapaian pemilik.
-6. Ruang Developer: pagi/sore/malam/hujan, waktu lokal, lampu, sprite, dan efek lingkungan.
-7. Pengaturan enam wallpaper, tiga tema, volume, suara, animasi, reduced motion, dan reset.
-8. Mode Rekruter: profil, delapan proyek terverifikasi, keahlian, pengalaman, dan kontak.
-9. Ular Pixel, Pong Retro melawan komputer, Tiga Segaris dua pemain lokal.
-10. Pohon Keahlian dengan teknologi dan bukti proyek.
-11. Pemutar musik: tiga trek kit, play/pause, previous/next, seek, loop, volume, dan mute.
-12. Catatan Developer bergaya Notepad dengan label draf untuk narasi belum dikonfirmasi.
-13. Peta dunia: Ruang Developer, Pesisir Bawean, Kampus UNESA.
-
-Desktop, menu Mulai, jendela, taskbar, explorer berkategori, akses GitHub/CV/kontak, dan halaman versi 1.0 tetap tersedia. Pintasan baru dikelompokkan di menu Mulai.
-
-## Kontrol dan penyimpanan
-
-- Pilih objek langsung atau melalui daftar alternatif. Tab/Enter tersedia; Escape menutup dialog/menu.
-- Snake: panah atau tombol arah. Pong: tahan panah atas/bawah atau kontrol sentuh. Spasi pada papan untuk jeda. Tiga Segaris: pilih kotak dengan klik/sentuh atau keyboard.
-- Game dijeda saat jendela/tab tidak aktif, kehilangan fokus, dan dihentikan saat ditutup. Musik berlanjut saat berpindah aplikasi; tombol Jeda menghentikannya.
-- Audio tidak autoplay; efek suara harus diaktifkan. Preferensi reduced motion sistem selalu dihormati.
-- State lokal memakai `dimas-os:v2:state`, schema versi 2. Data rusak divalidasi/fallback; jika penyimpanan ditolak, aplikasi tetap bekerja selama sesi. Reset progres mempertahankan preferensi. Penyimpanan v1 tidak dihapus.
-
-## Sumber konten
-
-[`src/data/projects.ts`](src/data/projects.ts) tetap menjadi sumber utama delapan proyek dari README repository publik. Tidak ada tombol demo yang belum terbukti tersedia. Nutriva/Struktiva memiliki placeholder jelas. Email, LinkedIn, semester, peran Hustler Nutriva, dan pengalaman asisten praktikum berasal dari informasi pemilik, terpusat di [profile.ts](src/data/profile.ts).
-
-CV, sertifikat, dan screenshot proyek asli belum diberikan. Ilustrasi kategori bukan screenshot proyek. Bawean/UNESA merupakan interpretasi pixel art; narasi hobi dan dua catatan kit berlabel draf. Tidak ada klaim tingkat kemahiran atau statistik kontribusi.
-
-## Struktur
-
-```text
-src/
-  App.tsx                  desktop, menu, jendela, lazy apps
-  AdventureRoom.tsx        ruangan dan hotspot
-  ProjectExplorer.tsx     kategori dan detail proyek
-  PortfolioPage.tsx        profil, perjalanan, kontak
-  core/                   state terversi, domain events, audio global
-  apps/                   terminal, rewards, settings, music, recruiter, notes
-  world/                  peta, outdoor scene, dialog JSON
-  games/                  model murni, session/cleanup, tiga game DOM
-  hooks/                  visibility, reduced motion, waktu lokal
-  data/                   proyek, profil, data kit yang digunakan
-public/assets/            SVG existing dan aset runtime terpilih
-scripts/                  model tests, browser regression, capture visual
-docs/                     audit, QA, version control, rollback, screenshot
-```
-
-Tidak ada dependency baru. Aset runtime 902.326 byte; dist keseluruhan 1.258.490 byte. ZIP/referensi, cache, dan bukti QA sementara tidak masuk Git atau build.
-
-## Pengujian browser
-
-Gunakan Playwright/Chromium yang sudah tersedia, tanpa mengunduh browser tambahan. Set `PLAYWRIGHT_MODULE` ke folder package Playwright yang ada. Contoh lingkungan pengujian:
-
-```powershell
-$env:PLAYWRIGHT_MODULE = 'C:\Project\bawean-menfess\node_modules\playwright'
-$env:QA_URL = 'http://127.0.0.1:4173'
+# In another terminal:
 npm.cmd run test:browser
-node scripts/qa-visual.cjs
+npm.cmd run test:window
 ```
 
-Jalankan preview di terminal lain. QA mencakup 1440×900, 1366×768, 390×844, dan 360×800. Hasil lengkap dan batas cakupan: [V2-QA](docs/V2-QA.md). Screenshot berasal dari build aplikasi, bukan mockup kit.
+Browser QA covers 1440×900, 1366×768, 390×844, and 360×800. The [release QA](docs/V2.1-RELEASE-QA.md) records sources, evidence, limitations, and the 13-feature traceability matrix. [Progress](docs/V2.1-PROGRESS.md) records phase gates and asset inventory. See [CHANGELOG](CHANGELOG.md) for changes.
 
-## Versi dan rollback
+## Scope and limitations
 
-Baseline permanen: `v1.0.0`, commit `2b4979409a694ba37b0e270b08db1fa000dd75dc`. Pengembangan berada di `develop/v2.0`; RC ditandai `v2.0.0-rc.1`. Gunakan satu checkout dan node_modules yang sama untuk berpindah versi. Instruksi: [ROLLBACK](docs/ROLLBACK.md).
-
-Lihat [CHANGELOG](CHANGELOG.md), [progres setiap fase](docs/V2-PROGRESS.md), [version control](docs/VERSION-CONTROL.md), dan [audit awal F01–F18](docs/AUDIT-QA.md). Merge, deployment, dan tag final v2.0.0 menunggu keputusan pemilik.
+The public project URLs are read-only links to external sites; their current behavior may change. Physical Android and IoT hardware checks have not been performed. Original certificate files and a verified Gesture Pong screenshot were not supplied. Nutriva's role and evaluation numbers, and Bawean Menfess community metrics, are attributed to the owner; the portfolio does not present them as independently measured website analytics.

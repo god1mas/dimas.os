@@ -20,7 +20,7 @@ async function launchApp(page, name) {
       const errors = [];
       await page.addInitScript(() => { window.__audioPlays = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__audioPlays++; return play.call(this); }; });
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(base);
+      await page.goto(base+'/?lang=id');
       await page.getByRole('button', { name: 'Lewati pembukaan' }).click();
       await launchApp(page, 'Petualangan');
       for (const mode of ['pagi', 'sore', 'malam', 'hujan']) {
@@ -133,14 +133,14 @@ async function launchApp(page, name) {
       if (Number(phase.slice(1)) >= 8) {
         await launchApp(page, 'Mode Rekruter');
         await page.locator('.featured-projects article').first().waitFor();
-        assert.equal(await page.locator('.featured-projects article').count(), 9);
+        assert.equal(await page.locator('.featured-projects article').count(), 11);
         await page.locator('.featured-projects button').first().click();
         await page.locator('.os-window.active.window-projects').waitFor();
         await launchApp(page, 'Mode Rekruter');
-        await page.locator('.featured-projects').getByRole('button', { name: 'Lihat Bawean Menfess →', exact: true }).click();
+        await page.locator('.featured-projects').getByRole('button', { name: /Lihat Bawean Menfess/ }).click();
         const menfess = page.locator('.os-window.active.window-projects');
         await menfess.getByRole('heading', { name: 'Bawean Menfess', exact: true }).waitFor();
-        assert.equal(await menfess.getByRole('link', { name: 'Buka website ↗' }).getAttribute('href'), 'https://bawean-menfess.vercel.app');
+        assert.equal(await menfess.getByRole('link', { name: /Buka Website/ }).getAttribute('href'), 'https://bawean-menfess.vercel.app/');
         await launchApp(page, 'Pohon Keahlian');
         await page.getByRole('button', { name: 'Aplikasi Mobile', exact: true }).click();
         await page.locator('.evidence-list button').first().click();
