@@ -55,6 +55,11 @@ async function noOverflow(page) {
       await page.locator('.project-file').filter({ hasText: 'Nutriva' }).click();
       await page.getByRole('heading', { name: 'Nutriva', exact: true }).waitFor();
       assert.equal(await page.getByRole('link', { name: /Live Website/ }).getAttribute('href'), 'https://nutriva-id.netlify.app/');
+      await page.locator('.project-shot img').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('.project-shot img');
+        return img && img.complete && img.naturalWidth > 0;
+      }, null, { timeout: 15000 });
       assert.ok(await page.locator('.project-shot img').evaluate(img => img.complete && img.naturalWidth > 0));
       await page.getByRole('button', { name: /Enlarge Nutriva/ }).click();
       await page.locator('dialog.project-lightbox[open]').waitFor();
